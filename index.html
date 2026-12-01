@@ -29,12 +29,65 @@
             mix-blend-mode: multiply;
             background: transparent !important;
         }
+        /* Pengaturan Cetak / Simpan PDF Rapi (Kertas A4) */
+        @page {
+            size: A4;
+            margin: 14mm 15mm 16mm 15mm;
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print,
+            header,
+            #login-section,
+            #subject-section,
+            #briefing-section,
+            #quiz-form,
+            #result-section,
+            #guide-modal,
+            #custom-modal,
+            #token-modal,
+            #student-cheat-locked-modal,
+            #teacher-auth-modal,
+            #teacher-edit-modal,
+            #teacher-toolbar,
+            #teacher-editor-view {
+                display: none !important;
+            }
+            main {
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #teacher-section,
+            #teacher-print-wrapper,
+            #teacher-print-area {
+                display: block !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: #ffffff !important;
+            }
+            .print-question-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-page-break {
+                break-before: page;
+                page-break-before: always;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen text-slate-800 pb-12 flex flex-col justify-between">
 
     <!-- Header / Kop Ujian -->
-    <header class="bg-gradient-to-r from-blue-900 via-indigo-950 to-blue-900 text-white shadow-md sticky top-0 z-40 border-b border-blue-800/40 backdrop-blur-md">
+    <header id="app-header" class="no-print bg-gradient-to-r from-blue-900 via-indigo-950 to-blue-900 text-white shadow-md sticky top-0 z-40 border-b border-blue-800/40 backdrop-blur-md">
         <div class="max-w-4xl mx-auto px-4 py-3 sm:py-3.5 relative flex items-center justify-center">
             
             <!-- Identitas SLBN 2 Pemalang Tepat di Tengah (Center Presisi) -->
@@ -122,6 +175,14 @@
                     <p class="text-[11px] text-amber-700 font-bold mt-1.5 text-center flex items-center justify-center gap-1">
                         <i class="fa-solid fa-circle-exclamation text-amber-600"></i> Baca petunjuk ini sebelum mulai mengerjakan ujian!
                     </p>
+                </div>
+
+                <!-- Tombol Akses Khusus Guru -->
+                <div class="pt-3 border-t border-slate-100">
+                    <button type="button" onclick="openTeacherAuthModal()" class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-900 active:scale-95 text-white rounded-2xl font-bold text-xs shadow-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
+                        <span>Panel Guru: Cek, Edit &amp; Cetak Soal (PDF / Word)</span>
+                    </button>
                 </div>
             </form>
         </section>
@@ -275,11 +336,69 @@
                             <span>Mulai Ujian <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-1"></i></span>
                         </div>
                     </button>
+
+                    <!-- Opsi 10: Bahasa Indonesia (Pengayaan) -->
+                    <button onclick="selectSubject('indo_pengayaan')" class="group p-5 bg-gradient-to-br from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 border-2 border-amber-300 rounded-2xl transition text-left flex flex-col justify-between shadow-sm hover:shadow-md">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg shadow-md group-hover:scale-105 transition transform">
+                                    <i class="fa-solid fa-feather-pointed"></i>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">Pengayaan</span>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-800 group-hover:text-amber-900">Bahasa Indonesia (Pengayaan)</h3>
+                            <p class="text-[11px] text-slate-500 mt-1">Ide Pokok, Poster, Jadwal, Teks Prosedur & Ejaan (30 Soal | Bergambar)</p>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between font-bold text-xs text-amber-800">
+                            <span class="inline-flex items-center gap-1 bg-white/80 px-2 py-0.5 rounded-lg border border-amber-200 text-[11px] text-slate-600"><i class="fa-solid fa-lock text-amber-500"></i> Butuh Token</span>
+                            <span>Mulai Ujian <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-1"></i></span>
+                        </div>
+                    </button>
+
+                    <!-- Opsi 11: Matematika (Pengayaan) -->
+                    <button onclick="selectSubject('matematika_pengayaan')" class="group p-5 bg-gradient-to-br from-sky-50 to-indigo-50 hover:from-sky-100 hover:to-indigo-100 border-2 border-sky-300 rounded-2xl transition text-left flex flex-col justify-between shadow-sm hover:shadow-md">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold text-lg shadow-md group-hover:scale-105 transition transform">
+                                    <i class="fa-solid fa-square-root-variable"></i>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-sky-200 text-sky-900 text-[10px] font-extrabold uppercase tracking-wider">Pengayaan</span>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-800 group-hover:text-sky-900">Matematika (Pengayaan)</h3>
+                            <p class="text-[11px] text-slate-500 mt-1">Soal Cerita Bertahap, Daftar Harga, Waktu & Keliling (30 Soal | Bergambar)</p>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between font-bold text-xs text-sky-800">
+                            <span class="inline-flex items-center gap-1 bg-white/80 px-2 py-0.5 rounded-lg border border-sky-200 text-[11px] text-slate-600"><i class="fa-solid fa-lock text-amber-500"></i> Butuh Token</span>
+                            <span>Mulai Ujian <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-1"></i></span>
+                        </div>
+                    </button>
+
+                    <!-- Opsi 12: IPS Terpadu (Pengayaan) -->
+                    <button onclick="selectSubject('ips_pengayaan')" class="group p-5 bg-gradient-to-br from-teal-50 to-cyan-50 hover:from-teal-100 hover:to-cyan-100 border-2 border-teal-300 rounded-2xl transition text-left flex flex-col justify-between shadow-sm hover:shadow-md">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center font-bold text-lg shadow-md group-hover:scale-105 transition transform">
+                                    <i class="fa-solid fa-earth-asia"></i>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-teal-200 text-teal-900 text-[10px] font-extrabold uppercase tracking-wider">Pengayaan</span>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-800 group-hover:text-teal-900">IPS Terpadu (Pengayaan)</h3>
+                            <p class="text-[11px] text-slate-500 mt-1">Hierarki Pemerintahan, Lembaga Negara & Studi Kasus Sosial (30 Soal | Bergambar)</p>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between font-bold text-xs text-teal-800">
+                            <span class="inline-flex items-center gap-1 bg-white/80 px-2 py-0.5 rounded-lg border border-teal-200 text-[11px] text-slate-600"><i class="fa-solid fa-lock text-amber-500"></i> Butuh Token</span>
+                            <span>Mulai Ujian <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-1"></i></span>
+                        </div>
+                    </button>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-slate-100 text-center">
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center gap-4">
                     <button onclick="logout()" class="text-xs text-slate-400 font-semibold hover:text-slate-600 transition inline-flex items-center gap-1">
                         <i class="fa-solid fa-right-from-bracket"></i> Ganti Nama / Keluar
+                    </button>
+                    <span class="text-slate-300">|</span>
+                    <button onclick="openTeacherAuthModal()" class="text-xs text-slate-600 font-bold hover:text-blue-700 transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-chalkboard-user text-blue-600"></i> Masuk Panel Guru
                     </button>
                 </div>
             </div>
@@ -503,6 +622,98 @@
             </div>
         </section>
 
+        <!-- STEP 5: PANEL GURU (CEK, EDIT, CETAK PDF & WORD) -->
+        <section id="teacher-section" class="hidden space-y-6">
+            <!-- Toolbar Utama Guru (Disembunyikan saat Print) -->
+            <div id="teacher-toolbar" class="no-print bg-white rounded-3xl p-5 md:p-6 shadow-xl border border-slate-200 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-800 to-indigo-900 text-white flex items-center justify-center text-xl shadow-md flex-shrink-0">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="font-heading text-xl md:text-2xl font-black text-slate-800">Panel Guru ASTS</h2>
+                                <span id="teacher-override-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold border border-amber-200">
+                                    Sudah Diedit (Tersimpan)
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500">Cek soal, ubah/tambah butir soal, lalu cetak langsung, simpan PDF, atau unduh Word (.doc)</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="exitTeacherPanel()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali ke Portal
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pilihan Mapel & Aksi Export -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+                    <div class="lg:col-span-5">
+                        <label for="teacher-subject-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                            Pilih Mata Pelajaran:
+                        </label>
+                        <select id="teacher-subject-select" onchange="onTeacherSubjectChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-sm">
+                        </select>
+                    </div>
+
+                    <div class="lg:col-span-7 flex flex-wrap items-center gap-2 lg:justify-end">
+                        <button type="button" onclick="openTeacherAddModal()" class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Tambah Soal
+                        </button>
+                        <button type="button" onclick="resetTeacherSubject()" class="px-3.5 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs rounded-xl transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Bawaan
+                        </button>
+                        <button type="button" onclick="printTeacherExam()" class="px-3.5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded-xl shadow-sm transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                        </button>
+                        <button type="button" onclick="exportTeacherWord()" class="px-3.5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs rounded-xl shadow-sm transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-word"></i> Download Word (.doc)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Tampilan, Pencarian & Mode Cetak -->
+                <div class="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="tab-btn-editor" onclick="switchTeacherTab('editor')" class="px-4 py-2 rounded-xl font-extrabold text-xs bg-blue-700 text-white shadow-sm transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square"></i> Mode Cek &amp; Edit (<span id="teacher-total-count">0</span> Soal)
+                        </button>
+                        <button type="button" id="tab-btn-preview" onclick="switchTeacherTab('preview')" class="px-4 py-2 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-lines"></i> Pratinjau Naskah Cetak (A4)
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="teacher-include-key" checked onchange="renderTeacherWorkspace()" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                            <span>Sertakan Kunci Jawaban &amp; Pembahasan</span>
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="teacher-search-input" oninput="renderTeacherEditorList()" placeholder="Cari kata di soal..." class="pl-8 pr-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600 w-44 sm:w-52">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 1: Daftar Cek & Edit Soal -->
+            <div id="teacher-editor-view" class="no-print space-y-4"></div>
+
+            <!-- Tab 2 & Area Cetak Resmi A4 (Selalu dipakai oleh @media print) -->
+            <div id="teacher-print-wrapper" class="hidden">
+                <div class="no-print bg-blue-50 border border-blue-200 rounded-2xl p-3.5 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-blue-900">
+                    <div>
+                        <i class="fa-solid fa-circle-info text-blue-600 mr-1"></i>
+                        <strong>Tip Simpan PDF:</strong> Klik tombol <strong>"Cetak / Simpan PDF"</strong>, lalu pada jendela cetak pilih Printer/Tujuan <strong>"Save as PDF"</strong> (Simpan sebagai PDF) dengan ukuran kertas <strong>A4</strong>.
+                    </div>
+                </div>
+                <div id="teacher-print-area" class="bg-white rounded-3xl p-6 md:p-10 shadow-lg border border-slate-200 text-slate-900"></div>
+            </div>
+        </section>
+
 
     <footer class="text-center text-xs text-slate-400 py-4 mt-8">
         Created and Modified by Mohammad Trihatmodjo &copy; Ujian Online Tunarungu 2026
@@ -702,6 +913,127 @@
                 <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-rose-600 via-rose-700 to-red-700 hover:from-rose-700 hover:to-red-800 active:scale-95 text-white font-black text-sm rounded-2xl shadow-xl transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-unlock-keyhole"></i> Buka Akses Ujian (Khusus Guru)
                 </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PASSWORD AKSES PANEL GURU (PIN: 2233) -->
+    <div id="teacher-auth-modal" class="no-print fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[60] flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-200 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-slate-700 via-blue-800 to-indigo-900"></div>
+
+            <div class="w-14 h-14 bg-slate-100 text-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black tracking-wider uppercase mb-1">
+                <i class="fa-solid fa-lock"></i> Akses Terbatas
+            </span>
+            <h3 class="text-lg font-black text-slate-800 mt-1 mb-1">Masuk Panel Guru</h3>
+            <p class="text-xs text-slate-500 mb-4">
+                Masukkan password akses guru untuk memeriksa, mengedit, serta mencetak soal (PDF / Word).
+            </p>
+
+            <form onsubmit="event.preventDefault(); verifyTeacherPassword();" class="space-y-4">
+                <div class="relative">
+                    <input type="password" id="teacher-panel-password" placeholder="Ketik password guru..." autocomplete="off" class="w-full pl-10 pr-10 py-3 rounded-2xl border-2 border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-center font-black tracking-widest text-base text-slate-800 shadow-sm transition bg-slate-50">
+                    <i class="fa-solid fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <button type="button" onclick="toggleTeacherPasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm" title="Tampilkan/Sembunyikan">
+                        <i id="teacher-pass-eye" class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeTeacherAuthModal()" class="w-1/2 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="w-1/2 py-3 bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-right-to-bracket"></i> Masuk Guru
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT / TAMBAH SOAL GURU -->
+    <div id="teacher-edit-modal" class="no-print fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[65] flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 relative my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <div>
+                        <h3 id="teacher-edit-modal-title" class="font-heading text-lg font-black text-slate-800">Edit Soal</h3>
+                        <p id="teacher-edit-modal-subtitle" class="text-[11px] text-slate-500 font-semibold"></p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeTeacherEditModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="event.preventDefault(); saveTeacherQuestion();" class="space-y-4">
+                <div>
+                    <label for="edit-q-text" class="block text-xs font-bold text-slate-700 mb-1">Teks Pertanyaan / Bacaan Soal:</label>
+                    <textarea id="edit-q-text" rows="4" required class="w-full p-3 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
+                    <div class="sm:col-span-2">
+                        <label for="edit-q-image" class="block text-xs font-bold text-slate-700 mb-1">Path / URL Gambar (opsional):</label>
+                        <input type="text" id="edit-q-image" oninput="updateEditImagePreview()" placeholder="Contoh: gambar/vokasi_memasak_whisk.jpg atau https://..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <p class="text-[11px] text-slate-400 mt-1">Kosongkan jika soal tidak memakai gambar.</p>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl p-2 bg-slate-50 flex items-center justify-center h-24 overflow-hidden">
+                        <img id="edit-q-image-preview" src="" alt="Preview" class="hidden max-h-20 w-auto object-contain">
+                        <span id="edit-q-image-empty" class="text-[11px] text-slate-400 text-center">Tanpa Gambar</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="edit-q-opt0" class="block text-xs font-bold text-slate-700 mb-1">Pilihan A:</label>
+                        <input type="text" id="edit-q-opt0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label for="edit-q-opt1" class="block text-xs font-bold text-slate-700 mb-1">Pilihan B:</label>
+                        <input type="text" id="edit-q-opt1" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label for="edit-q-opt2" class="block text-xs font-bold text-slate-700 mb-1">Pilihan C:</label>
+                        <input type="text" id="edit-q-opt2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label for="edit-q-opt3" class="block text-xs font-bold text-slate-700 mb-1">Pilihan D:</label>
+                        <input type="text" id="edit-q-opt3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="edit-q-answer" class="block text-xs font-bold text-slate-700 mb-1">Kunci Jawaban Benar:</label>
+                        <select id="edit-q-answer" class="w-full px-3 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-extrabold text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            <option value="0">A</option>
+                            <option value="1">B</option>
+                            <option value="2">C</option>
+                            <option value="3">D</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="edit-q-explanation" class="block text-xs font-bold text-slate-700 mb-1">Pembahasan / Penjelasan:</label>
+                        <textarea id="edit-q-explanation" rows="2" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeTeacherEditModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs rounded-xl shadow transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+                    </button>
+                </div>
             </form>
         </div>
     </div>
@@ -3330,6 +3662,1007 @@
             }
         ];
 
+        // DATA SOAL BAHASA INDONESIA PENGAYAAN (30 SOAL BERGAMBAR)
+        const quizDataIndoPengayaan = [
+            {
+                id: 1,
+                question: "Bacalah teks berikut!\n\n\"MENABUNG UNTUK SEPATU BARU\"\nSejak awal semester, Budi rajin menyisihkan sebagian uang jajannya ke dalam celengan di kamar. Setiap pagi ia juga membawa bekal air minum dari rumah agar tidak perlu membeli minuman di kantin.\nSetelah tiga bulan menabung dengan sabar, uang Budi terkumpul cukup untuk membeli sepatu olahraga baru tanpa meminta tambahan kepada orang tuanya.\n\nIde pokok paragraf pertama bacaan di atas adalah ...",
+                image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&auto=format&fit=crop&q=80",
+                options: [
+                    "Budi membeli sepatu olahraga mahal di toko",
+                    "Budi rajin menyisihkan uang jajan dan membawa bekal untuk menabung",
+                    "Orang tua Budi membelikan celengan baru",
+                    "Minuman di kantin sekolah rasanya manis"
+                ],
+                answer: 1,
+                explanation: "Paragraf pertama membahas kebiasaan Budi menyisihkan uang jajan dan membawa bekal air minum agar bisa menabung."
+            },
+            {
+                id: 2,
+                question: "Berdasarkan bacaan \"Menabung untuk Sepatu Baru\", mengapa Budi memilih membawa bekal air minum dari rumah?",
+                options: [
+                    "Karena kantin sekolah selalu tutup saat istirahat",
+                    "Karena Budi tidak suka minum air putih",
+                    "Karena disuruh oleh teman sekelasnya",
+                    "Agar ia dapat menghemat uang jajan dan memasukkannya ke celengan"
+                ],
+                answer: 3,
+                explanation: "Membawa bekal air minum dari rumah dilakukan Budi supaya uang jajannya bisa dihemat dan ditabung."
+            },
+            {
+                id: 3,
+                question: "Amanat atau pesan moral yang dapat kita teladani dari cerita Budi tersebut adalah ...",
+                options: [
+                    "Hidup hemat dan tekun menabung membantu kita mencapai keinginan secara mandiri",
+                    "Kita harus selalu meminta uang tambahan kepada orang tua",
+                    "Tidak perlu membawa bekal ke sekolah",
+                    "Membeli barang baru lebih penting daripada belajar"
+                ],
+                answer: 0,
+                explanation: "Cerita Budi mengajarkan nilai hidup hemat, sabar menabung, dan berusaha mandiri."
+            },
+            {
+                id: 4,
+                question: "Perhatikan gambar poster tata tertib perpustakaan di atas!\nJika seorang murid masuk ke ruang baca sambil membawa sebungkus kue dan minuman botol, aturan nomor berapa yang ia langgar?",
+                image: "gambar/pengayaan_indo_poster_perpus.svg",
+                options: [
+                    "Aturan nomor 1",
+                    "Aturan nomor 2",
+                    "Aturan nomor 3",
+                    "Aturan nomor 4"
+                ],
+                answer: 2,
+                explanation: "Aturan nomor 3 pada poster berbunyi 'Dilarang membawa makanan dan minuman ke ruang baca'."
+            },
+            {
+                id: 5,
+                question: "Perhatikan poster tata tertib perpustakaan di atas!\nJika Rina meminjam buku cerita pada hari Senin tanggal 2, paling lambat kapan Rina harus mengembalikan buku tersebut?",
+                image: "gambar/pengayaan_indo_poster_perpus.svg",
+                options: [
+                    "Rabu tanggal 4 (2 hari kemudian)",
+                    "Senin tanggal 9 (7 hari kemudian)",
+                    "Selasa tanggal 17 (15 hari kemudian)",
+                    "Akhir bulan berikutnya"
+                ],
+                answer: 1,
+                explanation: "Aturan nomor 4 menyatakan batas pengembalian maksimal 7 hari setelah dipinjam (2 + 7 = tanggal 9)."
+            },
+            {
+                id: 6,
+                question: "Mengapa di perpustakaan diberlakukan aturan nomor 2 (\"Jagalah ketenangan agar teman lain dapat membaca\")?",
+                image: "gambar/pengayaan_indo_poster_perpus.svg",
+                options: [
+                    "Agar petugas perpustakaan bisa tidur siang",
+                    "Supaya rak buku tidak berdebu",
+                    "Agar murid tidak meminjam terlalu banyak buku",
+                    "Supaya suasana tetap tenang dan semua pengunjung dapat berkonsentrasi membaca"
+                ],
+                answer: 3,
+                explanation: "Ketenangan di ruang baca dibutuhkan agar setiap pengunjung fokus dan nyaman saat membaca."
+            },
+            {
+                id: 7,
+                question: "Perhatikan tabel jadwal kegiatan ekstrakurikuler di atas!\nKegiatan ekstrakurikuler apa saja yang dilaksanakan mulai pukul 13.30 sampai 15.00?",
+                image: "gambar/pengayaan_indo_jadwal.svg",
+                options: [
+                    "Keterampilan Menjahit dan Seni Lukis & Batik",
+                    "Pramuka dan Olahraga & Senam",
+                    "Pramuka dan Keterampilan Menjahit",
+                    "Seni Lukis & Batik dan Olahraga & Senam"
+                ],
+                answer: 0,
+                explanation: "Pada tabel, waktu 13.30 - 15.00 tercantum pada hari Rabu (Keterampilan Menjahit) dan Jumat (Seni Lukis & Batik)."
+            },
+            {
+                id: 8,
+                question: "Perhatikan tabel jadwal kegiatan ekstrakurikuler di atas!\nMurid yang ingin mengikuti kegiatan ekstrakurikuler pada pagi hari sebaiknya hadir pada hari ...",
+                image: "gambar/pengayaan_indo_jadwal.svg",
+                options: [
+                    "Senin pukul 14.00",
+                    "Rabu pukul 13.30",
+                    "Sabtu pukul 08.00 untuk Olahraga & Senam",
+                    "Jumat pukul 15.00"
+                ],
+                answer: 2,
+                explanation: "Satu-satunya kegiatan di pagi hari pada tabel adalah Olahraga & Senam hari Sabtu pukul 08.00 - 09.30."
+            },
+            {
+                id: 9,
+                question: "Berdasarkan tabel jadwal di atas, berapa lama waktu (durasi) pelaksanaan masing-masing kegiatan ekstrakurikuler tersebut?",
+                image: "gambar/pengayaan_indo_jadwal.svg",
+                options: [
+                    "1 jam",
+                    "1 jam 30 menit",
+                    "2 jam",
+                    "2 jam 30 menit"
+                ],
+                answer: 1,
+                explanation: "Setiap kegiatan berlangsung selama 1 jam 30 menit (misalnya 08.00-09.30 atau 13.30-15.00)."
+            },
+            {
+                id: 10,
+                question: "Perhatikan gambar urutan mencuci tangan di atas!\nSetelah membasahi tangan dengan air mengalir (langkah 1), tindakan yang benar dilakukan pada langkah 2 sebelum membilas adalah ...",
+                image: "gambar/pengayaan_indo_alur_cuci.svg",
+                options: [
+                    "Langsung mengeringkan tangan dengan tisu",
+                    "Memakai sarung tangan plastik",
+                    "Menutup keran tanpa memakai sabun",
+                    "Menggosok tangan dengan sabun selama 20 detik"
+                ],
+                answer: 3,
+                explanation: "Sesuai urutan teks prosedur pada gambar, langkah ke-2 adalah menggosok tangan dengan sabun selama 20 detik."
+            },
+            {
+                id: 11,
+                question: "Perhatikan gambar urutan mencuci tangan di atas!\nKalimat petunjuk yang tepat untuk menggabungkan langkah 3 dan langkah 4 menjadi satu kalimat prosedur adalah ...",
+                image: "gambar/pengayaan_indo_alur_cuci.svg",
+                options: [
+                    "Bilas tangan hingga busa hilang bersih, lalu keringkan dengan handuk atau tisu.",
+                    "Basahi tangan dengan air, kemudian pakai sabun seperlunya.",
+                    "Keringkan tangan dahulu sebelum dibilas dengan air bersih.",
+                    "Gosok tangan dengan sabun, lalu biarkan tetap basah."
+                ],
+                answer: 0,
+                explanation: "Langkah 3 adalah membilas hingga busa hilang bersih dan langkah 4 adalah mengeringkan dengan handuk atau tisu."
+            },
+            {
+                id: 12,
+                question: "Perhatikan ketiga papan informasi sekolah pada gambar di atas!\nPapan yang berisi kalimat LARANGAN ditunjukkan oleh ...",
+                image: "gambar/pengayaan_indo_rambu.svg",
+                options: [
+                    "Papan B saja",
+                    "Papan C saja",
+                    "Papan A",
+                    "Papan B dan Papan C"
+                ],
+                answer: 2,
+                explanation: "Papan A menggunakan kata 'Dilarang...' yang merupakan ciri kalimat larangan."
+            },
+            {
+                id: 13,
+                question: "Perhatikan Papan B dan Papan C pada gambar di atas!\nPerbedaan jenis kalimat pada kedua papan tersebut adalah ...",
+                image: "gambar/pengayaan_indo_rambu.svg",
+                options: [
+                    "Papan B adalah kalimat tanya, Papan C adalah kalimat berita",
+                    "Papan B adalah kalimat perintah, Papan C adalah kalimat ajakan",
+                    "Papan B adalah kalimat ajakan, Papan C adalah kalimat larangan",
+                    "Keduanya adalah kalimat larangan"
+                ],
+                answer: 1,
+                explanation: "'Jagalah...' pada Papan B merupakan kalimat perintah, sedangkan 'Ayo...' pada Papan C merupakan kalimat ajakan."
+            },
+            {
+                id: 14,
+                question: "Bacalah paragraf berikut!\n\"Murid kelas 8 menanam sawi dan kangkung di kebun sekolah. Setiap pagi sebelum pelajaran dimulai, regu piket menyiram tanaman secara bergantian. Setelah satu bulan, sayuran tumbuh subur dan dapat dipanen untuk praktik memasak.\"\n\nKesimpulan yang tepat dari isi paragraf tersebut adalah ...",
+                image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=600&auto=format&fit=crop&q=80",
+                options: [
+                    "Sayuran tidak perlu disiram agar cepat dipanen",
+                    "Regu piket hanya menyiram bunga pada sore hari",
+                    "Murid kelas 8 membeli sayuran di pasar setiap bulan",
+                    "Kerja sama merawat kebun sekolah menghasilkan panen sayuran untuk praktik memasak"
+                ],
+                answer: 3,
+                explanation: "Paragraf menjelaskan bahwa kerja sama merawat dan menyiram tanaman menghasilkan sayuran subur untuk praktik memasak."
+            },
+            {
+                id: 15,
+                question: "Perhatikan kalimat berikut:\n\"Sayuran yang dirawat setiap hari tumbuh **subur** dan segar.\"\nAntonim (lawan kata) dari kata yang dicetak tebal pada tanaman tersebut adalah ...",
+                options: [
+                    "Kering / layu",
+                    "Hijau / rindang",
+                    "Besar / tinggi",
+                    "Sehat / rimbun"
+                ],
+                answer: 0,
+                explanation: "Lawan kata (antonim) dari tanaman yang subur adalah kering atau layu."
+            },
+            {
+                id: 16,
+                question: "Perhatikan kalimat berikut:\n\"Ruang kelas menjadi **nyaman** setelah dibersihkan bersama-sama.\"\nSinonim (persamaan kata) yang paling tepat untuk kata 'nyaman' dalam kalimat tersebut adalah ...",
+                options: [
+                    "Bising dan sesak",
+                    "Sempit dan gelap",
+                    "Asri dan menyenangkan",
+                    "Kotor dan lembap"
+                ],
+                answer: 2,
+                explanation: "Nyaman bersinonim dengan suasana yang asri, tenang, dan menyenangkan untuk belajar."
+            },
+            {
+                id: 17,
+                question: "Lengkapilah kalimat rumpang berikut dengan kata hubung yang tepat!\n\"Siti ingin membeli buku gambar baru, ... uang sakunya hari ini belum cukup.\"",
+                options: [
+                    "karena",
+                    "tetapi",
+                    "sehingga",
+                    "agar"
+                ],
+                answer: 1,
+                explanation: "Kata hubung 'tetapi' digunakan untuk menyatakan pertentangan antara keinginan membeli buku dan uang yang belum cukup."
+            },
+            {
+                id: 18,
+                question: "Lengkapilah kalimat berikut!\n\"Edo rajin berlatih menjahit setiap sore ... hasil jahitannya semakin rapi.\"",
+                options: [
+                    "tetapi",
+                    "padahal",
+                    "atau",
+                    "agar"
+                ],
+                answer: 3,
+                explanation: "Kata hubung 'agar' menyatakan tujuan dilakukannya latihan menjahit secara rutin."
+            },
+            {
+                id: 19,
+                question: "Lengkapilah kalimat berikut!\n\"Tanaman di halaman sekolah menjadi layu ... kemarin lupa disiram air.\"",
+                options: [
+                    "karena",
+                    "dan",
+                    "melainkan",
+                    "supaya"
+                ],
+                answer: 0,
+                explanation: "Kata hubung 'karena' digunakan untuk menjelaskan sebab tanaman menjadi layu."
+            },
+            {
+                id: 20,
+                question: "Manakah kalimat di bawah ini yang menggunakan huruf kapital dengan BENAR?",
+                options: [
+                    "pada hari senin, budi dan siti mengunjungi museum batik di kota pekalongan.",
+                    "Pada hari senin, Budi dan siti mengunjungi Museum batik di kota Pekalongan.",
+                    "Pada hari Senin, Budi dan Siti mengunjungi Museum Batik di Kota Pekalongan.",
+                    "Pada Hari Senin, budi dan Siti Mengunjungi museum batik di Kota pekalongan."
+                ],
+                answer: 2,
+                explanation: "Huruf kapital dipakai di awal kalimat, nama hari (Senin), nama orang (Budi, Siti), nama tempat/lembaga (Museum Batik), dan nama kota (Kota Pekalongan)."
+            },
+            {
+                id: 21,
+                question: "Perhatikan kalimat yang belum diberi tanda baca berikut:\n\"Ibu membeli apel jeruk mangga dan pisang di pasar\"\nPenulisan tanda baca koma (,) dan titik (.) yang benar adalah ...",
+                options: [
+                    "Ibu membeli apel jeruk, mangga, dan pisang di pasar!",
+                    "Ibu membeli apel, jeruk, mangga, dan pisang di pasar.",
+                    "Ibu, membeli apel jeruk mangga dan pisang, di pasar.",
+                    "Ibu membeli apel jeruk mangga, dan pisang di pasar?"
+                ],
+                answer: 1,
+                explanation: "Tanda koma dipakai memisahkan rincian lebih dari dua unsur, dan kalimat berita diakhiri tanda titik (.)."
+            },
+            {
+                id: 22,
+                question: "Manakah di bawah ini yang merupakan kalimat tanya yang tepat dan santun?",
+                options: [
+                    "Di mana kamu meletakkan gunting kain itu.",
+                    "Siapa nama guru keterampilan tata rias kita!",
+                    "Tolong ambilkan sapu di sudut kelas?",
+                    "Kapan jadwal ujian keterampilan vokasi akan dilaksanakan?"
+                ],
+                answer: 3,
+                explanation: "Kalimat tanya diawali kata tanya (Kapan) dan diakhiri tanda tanya (?)."
+            },
+            {
+                id: 23,
+                question: "Manakah di bawah ini yang merupakan KALIMAT EFEKTIF (jelas dan tidak boros kata)?",
+                options: [
+                    "Para murid sedang belajar menjahit di ruang keterampilan.",
+                    "Para murid-murid semua sedang belajar menjahit di ruang keterampilan.",
+                    "Semua para murid-murid belajar menjahit sekali di ruang keterampilan.",
+                    "Banyak para murid-murid yang sedang belajar menjahit di ruang keterampilan."
+                ],
+                answer: 0,
+                explanation: "Kata 'Para' sudah bermakna jamak sehingga tidak perlu diikuti kata ulang 'murid-murid' atau kata 'semua'."
+            },
+            {
+                id: 24,
+                question: "Urutkan kalimat acak berikut agar menjadi paragraf yang runtut!\n(1) Setelah matang, nasi goreng disajikan di piring bersih.\n(2) Pertama, Dika menyiapkan wajan, minyak, telur, dan nasi putih.\n(3) Lalu, ia menumis bumbu dan memasukkan telur serta nasi ke wajan.\n(4) Dika mengaduk nasi goreng hingga harum dan matang.\n\nUrutan yang paling tepat adalah ...",
+                image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&auto=format&fit=crop&q=80",
+                options: [
+                    "1 - 2 - 3 - 4",
+                    "2 - 4 - 3 - 1",
+                    "2 - 3 - 4 - 1",
+                    "3 - 2 - 4 - 1"
+                ],
+                answer: 2,
+                explanation: "Urutan memasak yang logis dimulai dari menyiapkan bahan (2), menumis dan memasukkan bahan (3), mengaduk hingga matang (4), lalu menyajikan (1)."
+            },
+            {
+                id: 25,
+                question: "Bacalah pengumuman singkat berikut!\n\n\"PENGUMUMAN\"\nDiberitahukan kepada seluruh murid SMPLB bahwa hari Jumat pukul 07.30 akan diadakan kerja bakti membersihkan kelas dan taman sekolah. Setiap kelas harap membawa sapu dan kain lap.\n\nInformasi utama dari pengumuman tersebut adalah ...",
+                options: [
+                    "Murid SMPLB libur sekolah pada hari Jumat pagi",
+                    "Murid SMPLB diminta membawa sapu dan kain lap untuk kerja bakti hari Jumat pukul 07.30",
+                    "Hanya pengurus OSIS yang boleh membersihkan taman sekolah",
+                    "Kerja bakti akan dilaksanakan pada sore hari pukul 16.00"
+                ],
+                answer: 1,
+                explanation: "Pengumuman menginformasikan jadwal kerja bakti hari Jumat pukul 07.30 serta imbauan membawa sapu dan kain lap."
+            },
+            {
+                id: 26,
+                question: "Dina tidak sengaja menjatuhkan penggaris milik Rina hingga patah.\nKalimat permintaan maaf yang santun dan bertanggung jawab adalah ...",
+                options: [
+                    "Penggarismu memang mudah patah, Rina.",
+                    "Jangan taruh penggaris di pinggir meja!",
+                    "Biar saja patah, nanti beli lagi sendiri.",
+                    "Maafkan aku, Rina, aku tidak sengaja mematahkan penggarismu. Aku akan menggantinya."
+                ],
+                answer: 3,
+                explanation: "Permintaan maaf yang baik mengakui kesalahan dengan sopan dan menunjukkan tanggung jawab."
+            },
+            {
+                id: 27,
+                question: "Saat bertemu Ibu Kepala Sekolah di koridor sekolah pada pagi hari, kalimat sapaan yang paling santun adalah ...",
+                options: [
+                    "Selamat pagi, Bu. Semoga Ibu sehat selalu.",
+                    "Hai Bu, mau pergi ke mana pagi-pagi begini?",
+                    "Cepat minggir Bu, saya mau lewat ke kelas.",
+                    "Bu, lihat tas baru saya bagus sekali!"
+                ],
+                answer: 0,
+                explanation: "Menyapa guru atau kepala sekolah dilakukan dengan ucapan salam yang sopan dan hormat."
+            },
+            {
+                id: 28,
+                question: "Bacalah teks singkat berikut!\n\"Raka selalu menyiapkan seragam dan buku pelajaran pada malam hari sebelum tidur. Keesokan paginya, Raka tidak pernah terburu-buru dan selalu tiba di sekolah sebelum bel berbunyi.\"\n\nSifat baik yang dimiliki Raka berdasarkan bacaan tersebut adalah ...",
+                image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80",
+                options: [
+                    "Pemalas dan pelupa",
+                    "Ceroboh dan tergesa-gesa",
+                    "Disiplin dan teratur",
+                    "Sombong kepada teman"
+                ],
+                answer: 2,
+                explanation: "Menyiapkan perlengkapan malam hari dan datang sebelum bel berbunyi menunjukkan sikap disiplin dan teratur."
+            },
+            {
+                id: 29,
+                question: "Teman sebangkumu sering lupa mengerjakan tugas PR dari guru.\nKalimat SARAN yang santun dan membangun untuk teman tersebut adalah ...",
+                options: [
+                    "Kamu selalu lupa, memangnya tidak punya buku!",
+                    "Sebaiknya kamu mencatat tugas PR di buku catatan agar tidak lupa.",
+                    "Tidak usah mengerjakan PR saja besok.",
+                    "Biarkan saja nanti dihukum oleh guru."
+                ],
+                answer: 1,
+                explanation: "Kalimat saran yang baik menggunakan kata 'sebaiknya' dan menawarkan solusi positif tanpa menyinggung perasaan."
+            },
+            {
+                id: 30,
+                question: "Bacalah pantun nasihat berikut!\n\nPergi ke pasar membeli mangga,\nJangan lupa membeli semangka.\nRajinlah belajar sepanjang masa,\nAgar tercapai cita-cita mulia.\n\nPesan yang terkandung pada isi pantun tersebut adalah ...",
+                options: [
+                    "Kita harus sering pergi ke pasar membeli buah",
+                    "Buah mangga dan semangka rasanya manis",
+                    "Cita-cita dapat tercapai tanpa perlu belajar",
+                    "Kita harus rajin belajar agar dapat meraih cita-cita yang mulia"
+                ],
+                answer: 3,
+                explanation: "Isi pantun terletak pada baris ke-3 dan ke-4, yaitu ajakan rajin belajar demi meraih cita-cita."
+            }
+        ];
+
+        // DATA SOAL MATEMATIKA PENGAYAAN (30 SOAL BERGAMBAR)
+        const quizDataMatematikaPengayaan = [
+            {
+                id: 1,
+                question: "Perhatikan gambar hasil panen jeruk Pak Tani di atas!\nKeranjang A berisi 125 buah, Keranjang B berisi 140 buah, dan Keranjang C berisi 95 buah.\nBerapakah jumlah SELURUH jeruk yang dipanen Pak Tani?",
+                image: "gambar/pengayaan_mtk_panen.svg",
+                options: ["350 buah", "360 buah", "370 buah", "380 buah"],
+                answer: 1,
+                explanation: "Total jeruk = 125 + 140 + 95 = 360 buah."
+            },
+            {
+                id: 2,
+                question: "Perhatikan gambar hasil panen jeruk di atas (total 360 buah)!\nPak Tani menjual 185 buah jeruk di pasar dan memberikan 25 buah jeruk kepada tetangga.\nBerapakah sisa jeruk Pak Tani sekarang?",
+                image: "gambar/pengayaan_mtk_panen.svg",
+                options: ["130 buah", "140 buah", "150 buah", "160 buah"],
+                answer: 2,
+                explanation: "Sisa jeruk = 360 - 185 - 25 = 150 buah."
+            },
+            {
+                id: 3,
+                question: "Di perpustakaan sekolah mula-mula terdapat 240 buku cerita.\nPada hari Senin dipinjam 68 buku dan hari Selasa dipinjam 47 buku.\nPada hari Rabu, Bu Guru menambahkan 35 buku cerita baru ke rak.\nBerapakah jumlah buku cerita di perpustakaan sekarang?",
+                options: ["160 buku", "150 buku", "145 buku", "170 buku"],
+                answer: 0,
+                explanation: "240 - 68 - 47 + 35 = 125 + 35 = 160 buku."
+            },
+            {
+                id: 4,
+                question: "Di dalam kotak alat tulis terdapat 144 batang pensil warna.\nPensil warna tersebut akan dibagikan sama banyak kepada 12 orang murid.\nBerapa batang pensil warna yang diterima setiap murid?",
+                image: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=600&auto=format&fit=crop&q=80",
+                options: ["10 batang", "11 batang", "14 batang", "12 batang"],
+                answer: 3,
+                explanation: "Operasi pembagian: 144 ÷ 12 = 12 batang pensil warna per murid."
+            },
+            {
+                id: 5,
+                question: "Dalam praktik keterampilan memasak, siswa membuat 8 loyang kue bolu.\nSetiap loyang dipotong menjadi 15 potong kue.\nSebanyak 36 potong kue sudah dinikmati bersama.\nBerapakah sisa potongan kue yang masih ada?",
+                options: ["74 potong", "84 potong", "94 potong", "96 potong"],
+                answer: 1,
+                explanation: "Total kue = 8 × 15 = 120 potong. Sisa = 120 - 36 = 84 potong."
+            },
+            {
+                id: 6,
+                question: "Pak Hasan memelihara 165 ekor ayam di kandang.\nPada minggu pertama terjual 48 ekor, lalu pada minggu kedua ia membeli lagi 35 ekor anak ayam.\nBerapa ekor ayam Pak Hasan seluruhnya sekarang?",
+                options: ["142 ekor", "148 ekor", "152 ekor", "158 ekor"],
+                answer: 2,
+                explanation: "165 - 48 + 35 = 117 + 35 = 152 ekor ayam."
+            },
+            {
+                id: 7,
+                question: "Sebuah bus sekolah mengangkut 42 murid.\nDi halte pertama turun 14 murid dan naik 9 murid.\nDi halte kedua turun lagi 8 murid.\nBerapa banyak murid yang ada di dalam bus sekarang?",
+                options: ["29 murid", "31 murid", "33 murid", "35 murid"],
+                answer: 0,
+                explanation: "42 - 14 + 9 - 8 = 28 + 9 - 8 = 29 murid."
+            },
+            {
+                id: 8,
+                question: "Pak Guru membeli 6 pak buku tulis. Setiap pak berisi 12 buku.\nSeluruh buku tersebut dibagikan sama rata kepada 9 murid berprestasi.\nBerapa buku yang diterima masing-masing murid?",
+                image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80",
+                options: ["6 buku", "7 buku", "9 buku", "8 buku"],
+                answer: 3,
+                explanation: "Total buku = 6 × 12 = 72 buku. Dibagi 9 murid = 72 ÷ 9 = 8 buku per murid."
+            },
+            {
+                id: 9,
+                question: "Perhatikan gambar jam dinding di atas!\nJam tersebut menunjukkan waktu dimulainya pelajaran keterampilan vokasi (pukul 07.30).\nJika pelajaran berlangsung selama 2 jam 15 menit, pukul berapa pelajaran tersebut selesai?",
+                image: "gambar/pengayaan_mtk_jam.svg",
+                options: ["Pukul 09.15", "Pukul 09.45", "Pukul 10.00", "Pukul 10.15"],
+                answer: 1,
+                explanation: "07.30 + 2 jam = 09.30, ditambah 15 menit = pukul 09.45."
+            },
+            {
+                id: 10,
+                question: "Perhatikan gambar jam dinding di atas (pukul 07.30)!\nJika Budi berangkat dari rumah pukul 06.50 dan tiba di sekolah tepat pada waktu yang ditunjukkan jam tersebut, berapa menit lama perjalanan Budi?",
+                image: "gambar/pengayaan_mtk_jam.svg",
+                options: ["30 menit", "35 menit", "40 menit", "45 menit"],
+                answer: 2,
+                explanation: "Dari pukul 06.50 ke 07.00 adalah 10 menit, ditambah 30 menit hingga 07.30 = 40 menit."
+            },
+            {
+                id: 11,
+                question: "Perhatikan gambar denah taman sekolah berbentuk persegi panjang di atas!\nPanjang taman 14 meter dan lebarnya 8 meter.\nBerapakah KELILING taman bunga tersebut?",
+                image: "gambar/pengayaan_mtk_taman.svg",
+                options: ["44 meter", "22 meter", "36 meter", "112 meter"],
+                answer: 0,
+                explanation: "Keliling persegi panjang = 2 × (panjang + lebar) = 2 × (14 + 8) = 2 × 22 = 44 meter."
+            },
+            {
+                id: 12,
+                question: "Perhatikan gambar denah taman sekolah di atas (keliling 44 meter)!\nSaat pelajaran olahraga, Siti berlari mengelilingi tepi taman tersebut sebanyak 2 kali putaran penuh.\nBerapa meter jarak seluruhnya yang ditempuh Siti?",
+                image: "gambar/pengayaan_mtk_taman.svg",
+                options: ["44 meter", "66 meter", "78 meter", "88 meter"],
+                answer: 3,
+                explanation: "2 putaran × 44 meter = 88 meter."
+            },
+            {
+                id: 13,
+                question: "Perhatikan daftar harga kantin sekolah pada gambar di atas!\nEdo membeli 1 mangkok bakso dan 2 gelas es teh manis.\nBerapakah total uang yang harus dibayar Edo?",
+                image: "gambar/pengayaan_mtk_kantin.svg",
+                options: ["Rp 15.000", "Rp 18.000", "Rp 21.000", "Rp 24.000"],
+                answer: 1,
+                explanation: "1 bakso (Rp 12.000) + 2 es teh (2 × Rp 3.000 = Rp 6.000) = Rp 18.000."
+            },
+            {
+                id: 14,
+                question: "Perhatikan daftar harga kantin pada gambar di atas!\nLani membeli 2 porsi mie ayam, 1 roti bakar, dan 1 gelas es teh manis.\nJika Lani membayar dengan 1 lembar uang Rp 50.000, berapakah uang kembaliannya?",
+                image: "gambar/pengayaan_mtk_kantin.svg",
+                options: ["Rp 18.000", "Rp 20.000", "Rp 22.000", "Rp 25.000"],
+                answer: 2,
+                explanation: "Total belanja = (2 × Rp 10.000) + Rp 5.000 + Rp 3.000 = Rp 28.000. Kembalian = Rp 50.000 - Rp 28.000 = Rp 22.000."
+            },
+            {
+                id: 15,
+                question: "Perhatikan daftar harga kantin pada gambar di atas!\nBayu hanya membawa uang Rp 25.000. Ia memesan 1 mangkok bakso, 1 porsi mie ayam, dan 1 roti bakar.\nBagaimanakah kondisi uang Bayu untuk membayar pesanan tersebut?",
+                image: "gambar/pengayaan_mtk_kantin.svg",
+                options: [
+                    "Kurang Rp 2.000",
+                    "Pas tidak ada kembalian",
+                    "Lebih Rp 2.000",
+                    "Lebih Rp 3.000"
+                ],
+                answer: 0,
+                explanation: "Total harga = Rp 12.000 + Rp 10.000 + Rp 5.000 = Rp 27.000. Karena uang Bayu Rp 25.000, maka uangnya kurang Rp 2.000."
+            },
+            {
+                id: 16,
+                question: "Perhatikan gambar daftar harga alat tulis koperasi di atas!\nDina membeli 2 buku tulis dan 3 batang pensil.\nBerapakah total harga yang harus dibayar Dina?",
+                image: "gambar/pengayaan_mtk_alat_tulis.svg",
+                options: ["Rp 12.500", "Rp 13.500", "Rp 14.000", "Rp 15.000"],
+                answer: 3,
+                explanation: "2 buku tulis (2 × Rp 4.500 = Rp 9.000) + 3 pensil (3 × Rp 2.000 = Rp 6.000) = Rp 15.000."
+            },
+            {
+                id: 17,
+                question: "Perhatikan gambar daftar harga alat tulis di atas!\nRiko membeli 4 buku tulis, 1 penggaris, dan 2 penghapus.\nRiko membayar menggunakan uang Rp 30.000. Berapakah uang kembalian Riko?",
+                image: "gambar/pengayaan_mtk_alat_tulis.svg",
+                options: ["Rp 4.500", "Rp 5.500", "Rp 6.500", "Rp 7.500"],
+                answer: 1,
+                explanation: "Total = (4 × Rp 4.500) + Rp 3.500 + (2 × Rp 1.500) = Rp 18.000 + Rp 3.500 + Rp 3.000 = Rp 24.500. Kembalian = Rp 30.000 - Rp 24.500 = Rp 5.500."
+            },
+            {
+                id: 18,
+                question: "Perhatikan daftar harga alat tulis di atas!\nKoperasi memberi potongan harga (diskon) Rp 2.000 jika total belanja minimal Rp 20.000.\nSiti membeli 4 buku tulis dan 1 penggaris. Berapa uang yang harus dibayar Siti setelah mendapat potongan?",
+                image: "gambar/pengayaan_mtk_alat_tulis.svg",
+                options: ["Rp 17.500", "Rp 18.500", "Rp 19.500", "Rp 21.500"],
+                answer: 2,
+                explanation: "Harga awal = (4 × Rp 4.500) + Rp 3.500 = Rp 21.500. Karena ≥ Rp 20.000, mendapat diskon Rp 2.000, sehingga bayar = Rp 21.500 - Rp 2.000 = Rp 19.500."
+            },
+            {
+                id: 19,
+                question: "Perhatikan gambar pecahan uang di dompet Rani di atas!\nBerapakah jumlah seluruh uang milik Rani pada gambar tersebut?",
+                image: "gambar/pengayaan_mtk_uang_dompet.svg",
+                options: ["Rp 105.000", "Rp 85.000", "Rp 95.000", "Rp 115.000"],
+                answer: 0,
+                explanation: "Rp 50.000 + (2 × Rp 20.000) + Rp 10.000 + Rp 5.000 = Rp 50.000 + Rp 40.000 + Rp 10.000 + Rp 5.000 = Rp 105.000."
+            },
+            {
+                id: 20,
+                question: "Perhatikan gambar uang di dompet Rani di atas (total Rp 105.000)!\nRani menggunakan uangnya untuk membeli tas sekolah seharga Rp 78.000 dan kaos kaki seharga Rp 12.000.\nBerapa sisa uang Rani sekarang?",
+                image: "gambar/pengayaan_mtk_uang_dompet.svg",
+                options: ["Rp 10.000", "Rp 12.000", "Rp 18.000", "Rp 15.000"],
+                answer: 3,
+                explanation: "Total belanja = Rp 78.000 + Rp 12.000 = Rp 90.000. Sisa uang = Rp 105.000 - Rp 90.000 = Rp 15.000."
+            },
+            {
+                id: 21,
+                question: "Ani menabung Rp 5.000 setiap hari Senin sampai Jumat (5 hari dalam seminggu).\nSetelah menabung selama 3 minggu penuh, Ani mengambil uang tabungannya untuk membeli sepatu seharga Rp 60.000.\nBerapakah sisa tabungan Ani sekarang?",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80",
+                options: ["Rp 10.000", "Rp 15.000", "Rp 20.000", "Rp 25.000"],
+                answer: 1,
+                explanation: "Tabungan 3 minggu = 3 × 5 × Rp 5.000 = Rp 75.000. Sisa = Rp 75.000 - Rp 60.000 = Rp 15.000."
+            },
+            {
+                id: 22,
+                question: "Harga 1 kg buah apel adalah Rp 24.000 dan harga 1 kg jeruk adalah Rp 18.000.\nIbu membeli 2 kg apel dan 1 kg jeruk, lalu membayar dengan 1 lembar uang Rp 100.000.\nBerapakah uang kembalian yang diterima Ibu?",
+                image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&auto=format&fit=crop&q=80",
+                options: ["Rp 24.000", "Rp 28.000", "Rp 34.000", "Rp 36.000"],
+                answer: 2,
+                explanation: "Total belanja = (2 × Rp 24.000) + Rp 18.000 = Rp 48.000 + Rp 18.000 = Rp 66.000. Kembalian = Rp 100.000 - Rp 66.000 = Rp 34.000."
+            },
+            {
+                id: 23,
+                question: "Harga normal 1 potong kemeja seragam adalah Rp 80.000.\nToko memberikan potongan harga (diskon) sebesar Rp 15.000 untuk setiap kemeja.\nJika Ayah membeli 2 potong kemeja tersebut, berapa total yang harus dibayar Ayah?",
+                options: ["Rp 130.000", "Rp 140.000", "Rp 145.000", "Rp 160.000"],
+                answer: 0,
+                explanation: "Harga 1 kemeja setelah diskon = Rp 80.000 - Rp 15.000 = Rp 65.000. Untuk 2 kemeja = 2 × Rp 65.000 = Rp 130.000."
+            },
+            {
+                id: 24,
+                question: "Pak Budi memanen 300 buah mangga di kebunnya.\nSebanyak 120 buah dijual ke pedagang A dan 95 buah dijual ke pedagang B.\nSisa mangga dibagikan sama banyak kepada 5 orang tetangganya.\nBerapa buah mangga yang diterima setiap tetangga?",
+                image: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=600&auto=format&fit=crop&q=80",
+                options: ["15 buah", "16 buah", "18 buah", "17 buah"],
+                answer: 3,
+                explanation: "Sisa mangga = 300 - 120 - 95 = 85 buah. Dibagi 5 tetangga = 85 ÷ 5 = 17 buah."
+            },
+            {
+                id: 25,
+                question: "Harga 3 bungkus roti tawar adalah Rp 15.000.\nJika Beni ingin membeli 7 bungkus roti tawar yang sama untuk acara kelas, berapakah uang yang harus dibayar Beni?",
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
+                options: ["Rp 30.000", "Rp 35.000", "Rp 40.000", "Rp 45.000"],
+                answer: 1,
+                explanation: "Harga 1 bungkus = Rp 15.000 ÷ 3 = Rp 5.000. Harga 7 bungkus = 7 × Rp 5.000 = Rp 35.000."
+            },
+            {
+                id: 26,
+                question: "Dalam praktik memasak, 1 resep kue membutuhkan 250 gram tepung terigu dan 100 gram gula pasir.\nJika murid akan membuat 3 resep kue sekaligus, berapa gram berat seluruh tepung dan gula yang dibutuhkan?",
+                options: ["950 gram", "1.000 gram", "1.050 gram", "1.150 gram"],
+                answer: 2,
+                explanation: "1 resep = 250 + 100 = 350 gram. Untuk 3 resep = 3 × 350 = 1.050 gram."
+            },
+            {
+                id: 27,
+                question: "Dalam pelajaran menjahit, tersedia pita sepanjang 3 meter (300 cm).\nIbu memotong pita sepanjang 125 cm untuk hiasan baju dan 85 cm untuk hiasan tas.\nBerapa cm sisa panjang pita yang belum terpakai?",
+                options: ["90 cm", "80 cm", "100 cm", "110 cm"],
+                answer: 0,
+                explanation: "300 cm - 125 cm - 85 cm = 90 cm."
+            },
+            {
+                id: 28,
+                question: "Harga tiket masuk taman wisata edukasi adalah Rp 15.000 untuk anak dan Rp 25.000 untuk dewasa.\nJika 2 orang guru (dewasa) dan 4 orang murid (anak) berkunjung bersama, berapakah total biaya tiket yang harus dibayar?",
+                options: ["Rp 95.000", "Rp 100.000", "Rp 105.000", "Rp 110.000"],
+                answer: 3,
+                explanation: "Biaya = (2 × Rp 25.000) + (4 × Rp 15.000) = Rp 50.000 + Rp 60.000 = Rp 110.000."
+            },
+            {
+                id: 29,
+                question: "Deni sudah memiliki uang tabungan Rp 40.000.\nIa ingin membeli buku ensiklopedia bergambar seharga Rp 52.000.\nJika Deni menabung Rp 3.000 setiap hari, berapa hari lagi uang Deni akan cukup untuk membeli buku tersebut?",
+                options: ["3 hari", "4 hari", "5 hari", "6 hari"],
+                answer: 1,
+                explanation: "Kekurangan uang = Rp 52.000 - Rp 40.000 = Rp 12.000. Lama menabung = Rp 12.000 ÷ Rp 3.000 = 4 hari."
+            },
+            {
+                id: 30,
+                question: "Di pasar, Toko Maju menjual 4 buah jeruk seharga Rp 12.000.\nSedangkan Toko Jaya menjual 3 buah jeruk yang sama seharga Rp 10.500.\nBerdasarkan harga per buahnya, manakah pernyataan yang paling benar?",
+                options: [
+                    "Harga jeruk di Toko Jaya lebih murah Rp 500 per buah",
+                    "Harga jeruk di kedua toko sama persis",
+                    "Harga jeruk di Toko Maju lebih murah Rp 500 per buah",
+                    "Harga jeruk di Toko Maju lebih mahal Rp 1.000 per buah"
+                ],
+                answer: 2,
+                explanation: "Toko Maju = Rp 12.000 ÷ 4 = Rp 3.000/buah. Toko Jaya = Rp 10.500 ÷ 3 = Rp 3.500/buah. Jadi Toko Maju lebih murah Rp 500 per buah."
+            }
+        ];
+
+        // DATA SOAL IPS TERPADU PENGAYAAN (30 SOAL BERGAMBAR)
+        const quizDataIPSPengayaan = [
+            {
+                id: 1,
+                question: "Perhatikan bagan tingkatan pemerintahan di Indonesia pada gambar di atas!\nWilayah pemerintahan yang berada tepat satu tingkat di atas Kecamatan adalah ...",
+                image: "gambar/pengayaan_ips_hierarki.svg",
+                options: [
+                    "Desa / Kelurahan",
+                    "Provinsi",
+                    "Kabupaten / Kota",
+                    "Pemerintah Pusat"
+                ],
+                answer: 2,
+                explanation: "Berdasarkan bagan dari bawah ke atas, satu tingkat di atas Kecamatan adalah Kabupaten / Kota."
+            },
+            {
+                id: 2,
+                question: "Perhatikan bagan tingkatan pemerintahan di atas!\nDesa dan Kelurahan berada pada tingkat yang setara, tetapi memiliki perbedaan pemimpin.\nPerbedaan yang paling tepat antara Kepala Desa dan Lurah adalah ...",
+                image: "gambar/pengayaan_ips_hierarki.svg",
+                options: [
+                    "Kepala Desa dipilih langsung oleh warga, sedangkan Lurah adalah PNS yang ditunjuk Bupati/Wali Kota",
+                    "Kepala Desa memimpin kota besar, sedangkan Lurah memimpin negara",
+                    "Kepala Desa adalah pegawai swasta, sedangkan Lurah dipilih oleh Presiden",
+                    "Tidak ada perbedaan antara Kepala Desa dan Lurah"
+                ],
+                answer: 0,
+                explanation: "Kepala Desa dipilih langsung oleh rakyat melalui Pilkades, sedangkan Lurah berstatus PNS yang ditunjuk kepala daerah."
+            },
+            {
+                id: 3,
+                question: "Perhatikan gambar alur pelayanan administrasi warga di atas!\nPak Ahmad baru pindah rumah dan ingin mengurus surat pindah serta KTP.\nBerdasarkan gambar alur tersebut, pihak pertama yang harus didatangi Pak Ahmad adalah ...",
+                image: "gambar/pengayaan_ips_pelayanan.svg",
+                options: [
+                    "Kantor Kecamatan langsung",
+                    "Ketua RT setempat untuk meminta surat pengantar awal",
+                    "Kantor Kementerian di ibu kota",
+                    "Kantor Gubernur Provinsi"
+                ],
+                answer: 1,
+                explanation: "Langkah ke-1 pada alur administrasi warga adalah meminta surat pengantar awal dari Ketua RT setempat."
+            },
+            {
+                id: 4,
+                question: "Perhatikan alur pelayanan pada gambar di atas!\nPada langkah ke-4, warga datang ke kantor Kecamatan untuk mengurus pencatatan KTP atau KK.\nPejabat yang memimpin pemerintahan di tingkat Kecamatan adalah ...",
+                image: "gambar/pengayaan_ips_pelayanan.svg",
+                options: [
+                    "Lurah",
+                    "Bupati",
+                    "Gubernur",
+                    "Camat"
+                ],
+                answer: 3,
+                explanation: "Pemerintahan di tingkat Kecamatan dipimpin oleh seorang Camat."
+            },
+            {
+                id: 5,
+                question: "Dalam menyusun Peraturan Desa (Perdes) dan anggaran pembangunan desa, Kepala Desa bekerja bersama BPD (Badan Permusyawaratan Desa).\nBagaimana hubungan kerja yang baik antara Kepala Desa dan BPD?",
+                options: [
+                    "Saling menjatuhkan satu sama lain",
+                    "Bekerja sama dan bermusyawarah demi kepentingan seluruh warga desa",
+                    "Kepala Desa bekerja sendiri tanpa mendengar pendapat warga",
+                    "BPD melarang semua kegiatan desa"
+                ],
+                answer: 1,
+                explanation: "Kepala Desa dan BPD merupakan mitra kerja yang bermusyawarah untuk menyusun aturan dan memajukan desa."
+            },
+            {
+                id: 6,
+                question: "Jika terjadi perselisihan kecil antar tetangga di kampung, pengurus masyarakat paling awal yang sebaiknya memfasilitasi penyelesaian secara musyawarah kekeluargaan adalah ...",
+                options: [
+                    "Menteri Luar Negeri",
+                    "Mahkamah Konstitusi",
+                    "Ketua RT dan Ketua RW setempat",
+                    "DPR RI di Jakarta"
+                ],
+                answer: 2,
+                explanation: "Ketua RT dan RW adalah pengurus terdekat dengan warga yang berperan menjaga kerukunan antar tetangga."
+            },
+            {
+                id: 7,
+                question: "Perbedaan utama antara tugas Bupati dan Wali Kota dalam pemerintahan daerah tingkat II adalah ...",
+                options: [
+                    "Bupati memimpin wilayah Kabupaten, sedangkan Wali Kota memimpin wilayah Kota",
+                    "Bupati memimpin satu desa, sedangkan Wali Kota memimpin satu kecamatan",
+                    "Bupati dipilih melalui pemilu, sedangkan Wali Kota ditunjuk Ketua RT",
+                    "Bupati mengurus negara, sedangkan Wali Kota mengurus provinsi"
+                ],
+                answer: 0,
+                explanation: "Kabupaten dipimpin oleh Bupati, sedangkan pemerintahan Kota dipimpin oleh Wali Kota."
+            },
+            {
+                id: 8,
+                question: "Perhatikan kembali bagan tingkatan pemerintahan pada gambar di atas!\nWilayah yang berada di antara Kabupaten/Kota dan Pemerintah Pusat adalah Provinsi.\nPemimpin kepala daerah tingkat Provinsi adalah ...",
+                image: "gambar/pengayaan_ips_hierarki.svg",
+                options: [
+                    "Camat",
+                    "Bupati",
+                    "Wali Kota",
+                    "Gubernur"
+                ],
+                answer: 3,
+                explanation: "Pemerintahan daerah tingkat Provinsi dipimpin oleh seorang Gubernur."
+            },
+            {
+                id: 9,
+                question: "DPRD Kabupaten/Kota memiliki fungsi legislasi, anggaran, dan pengawasan.\nContoh pelaksanaan fungsi PENGAWASAN DPRD Kabupaten/Kota adalah ...",
+                options: [
+                    "Memimpin upacara kemerdekaan di alun-alun setiap hari",
+                    "Mengawasi jalannya pemerintahan dan penggunaan anggaran daerah (APBD) oleh Bupati/Wali Kota",
+                    "Menangkap pelaku kejahatan di jalan raya",
+                    "Mengajar murid di dalam kelas"
+                ],
+                answer: 1,
+                explanation: "DPRD bertugas mengawasi pelaksanaan peraturan daerah dan penggunaan APBD oleh pemerintah daerah."
+            },
+            {
+                id: 10,
+                question: "Warga di beberapa desa mengeluhkan jalan penghubung antar kecamatan yang rusak parah dan ingin menyampaikan usulan perbaikan melalui wakil rakyat daerah.\nLembaga yang tepat menerima aspirasi warga tingkat daerah tersebut adalah ...",
+                options: [
+                    "Kantor Pos",
+                    "Ketua RT desa sebelah",
+                    "DPRD Kabupaten/Kota",
+                    "Pengadilan Negeri"
+                ],
+                answer: 2,
+                explanation: "DPRD merupakan lembaga perwakilan rakyat daerah yang menampung dan menyalurkan aspirasi warga di tingkat kabupaten/kota."
+            },
+            {
+                id: 11,
+                question: "Perhatikan bagan pembagian kekuasaan negara (Trias Politika) pada gambar di atas!\nBagian EKSEKUTIF yang bertugas melaksanakan undang-undang dan menjalankan pemerintahan negara dipimpin oleh ...",
+                image: "gambar/pengayaan_ips_lembaga.svg",
+                options: [
+                    "Presiden dibantu Wakil Presiden dan para Menteri",
+                    "DPR dan DPD",
+                    "Mahkamah Agung dan Mahkamah Konstitusi",
+                    "BPD dan Kepala Desa"
+                ],
+                answer: 0,
+                explanation: "Kekuasaan Eksekutif di Indonesia dijalankan oleh Presiden bersama Wakil Presiden dan kabinet menteri."
+            },
+            {
+                id: 12,
+                question: "Perhatikan bagan pembagian kekuasaan negara pada gambar di atas!\nApabila ada undang-undang baru yang dinilai bertentangan dengan UUD 1945, warga dapat mengajukan pengujian undang-undang ke lembaga Yudikatif bernama ...",
+                image: "gambar/pengayaan_ips_lembaga.svg",
+                options: [
+                    "DPR RI",
+                    "Kementerian Keuangan",
+                    "DPRD Provinsi",
+                    "Mahkamah Konstitusi (MK)"
+                ],
+                answer: 3,
+                explanation: "Mahkamah Konstitusi (MK) berwenang menguji undang-undang terhadap UUD 1945."
+            },
+            {
+                id: 13,
+                question: "Perhatikan gambar pembagian kekuasaan negara di atas!\nMengapa kekuasaan negara dibagi menjadi Legislatif, Eksekutif, dan Yudikatif?",
+                image: "gambar/pengayaan_ips_lembaga.svg",
+                options: [
+                    "Agar semua pejabat saling bermusuhan",
+                    "Agar tidak terjadi pemusatan kekuasaan pada satu pihak dan antarlembaga dapat saling mengawasi",
+                    "Supaya masyarakat tidak perlu menaati hukum",
+                    "Agar presiden tidak memiliki tugas"
+                ],
+                answer: 1,
+                explanation: "Pembagian kekuasaan mencegah penyalahgunaan wewenang dan menjaga keseimbangan (checks and balances) antarlembaga negara."
+            },
+            {
+                id: 14,
+                question: "Indonesia menerapkan sistem otonomi daerah kepada Kabupaten dan Kota.\nTujuan utama pemberian otonomi daerah tersebut adalah ...",
+                options: [
+                    "Agar setiap daerah memisahkan diri dari NKRI",
+                    "Agar daerah tidak perlu bekerja sama dengan pemerintah pusat",
+                    "Agar pemerintah daerah dapat mengatur dan membangun daerahnya sesuai kebutuhan masyarakat setempat",
+                    "Agar warga tidak perlu memiliki KTP"
+                ],
+                answer: 2,
+                explanation: "Otonomi daerah memberi kewenangan daerah untuk mempercepat pembangunan dan pelayanan publik sesuai potensi dan kebutuhan setempat."
+            },
+            {
+                id: 15,
+                question: "Dalam penyusunan undang-undang dan Anggaran Pendapatan dan Belanja Negara (APBN), Presiden membahas dan menyetujuinya bersama DPR.\nHal ini menunjukkan prinsip ...",
+                options: [
+                    "Kerja sama antarlembaga negara demi kepentingan dan kesejahteraan rakyat",
+                    "Persaingan tidak sehat antar pejabat",
+                    "Kekuasaan mutlak tanpa pengawasan",
+                    "Pemisahan wilayah negara"
+                ],
+                answer: 0,
+                explanation: "Presiden (Eksekutif) dan DPR (Legislatif) bekerja sama menyusun UU dan APBN untuk kemakmuran rakyat."
+            },
+            {
+                id: 16,
+                question: "Perhatikan diagram 4 agen sosialisasi pada gambar di atas!\nSejak kecil, Sinta dibiasakan ayah dan ibunya mengucapkan terima kasih, berkata jujur, dan berdoa sebelum makan.\nProses tersebut merupakan contoh sosialisasi melalui agen ...",
+                image: "gambar/pengayaan_ips_sosialisasi.svg",
+                options: [
+                    "Media massa",
+                    "Keluarga (sosialisasi primer)",
+                    "Teman sebaya",
+                    "Tempat kerja"
+                ],
+                answer: 1,
+                explanation: "Keluarga adalah agen sosialisasi primer yang pertama kali menanamkan nilai moral, sopan santun, dan kebiasaan baik pada anak."
+            },
+            {
+                id: 17,
+                question: "Perhatikan diagram agen sosialisasi pada gambar di atas!\nSetelah masuk SMPLB, Sinta belajar keterampilan menjahit, menaati bel sekolah, dan bekerja sama dengan teman saat piket.\nTahap sosialisasi lanjutan di luar lingkungan keluarga tersebut disebut ...",
+                image: "gambar/pengayaan_ips_sosialisasi.svg",
+                options: [
+                    "Sosialisasi awal",
+                    "Sosialisasi primer",
+                    "Isolasi sosial",
+                    "Sosialisasi sekunder"
+                ],
+                answer: 3,
+                explanation: "Sosialisasi sekunder terjadi setelah masa keluarga, seperti di lingkungan sekolah, teman sebaya, dan masyarakat luas."
+            },
+            {
+                id: 18,
+                question: "Perhatikan diagram 4 agen sosialisasi pada gambar di atas!\nMengapa bergaul dengan teman sebaya yang baik sangat penting dalam masa pertumbuhan remaja?",
+                image: "gambar/pengayaan_ips_sosialisasi.svg",
+                options: [
+                    "Agar bisa bolos sekolah bersama-sama",
+                    "Supaya tidak perlu mendengarkan nasihat orang tua",
+                    "Karena melatih kerja sama, solidaritas, empati, dan saling menghargai secara setara",
+                    "Agar selalu meminta uang kepada teman"
+                ],
+                answer: 2,
+                explanation: "Teman sebaya melatih kemampuan berkomunikasi, bekerja sama, berbagi, dan membangun rasa kebersamaan."
+            },
+            {
+                id: 19,
+                question: "Saat menggunakan media digital atau internet, sering muncul berita yang belum tentu benar (hoaks).\nSikap bijak seorang pelajar ketika menerima berita tersebut adalah ...",
+                options: [
+                    "Memeriksa kebenaran sumber berita terlebih dahulu dan tidak langsung menyebarkannya",
+                    "Langsung membagikan ke semua grup agar cepat viral",
+                    "Mempercayai semua kabar tanpa membaca isinya",
+                    "Menulis komentar kasar di media sosial"
+                ],
+                answer: 0,
+                explanation: "Literasi digital mengajarkan kita untuk selalu menyaring dan memeriksa kebenaran informasi sebelum membagikannya."
+            },
+            {
+                id: 20,
+                question: "Dampak negatif yang dapat timbul jika seorang anak bermain gawai (HP) berjam-jam setiap hari hingga lupa waktu belajar dan mengobrol dengan keluarga adalah ...",
+                options: [
+                    "Hubungan dengan keluarga menjadi semakin hangat",
+                    "Berkurangnya interaksi sosial langsung dan menurunnya kedisiplinan belajar",
+                    "Tugas sekolah selesai lebih cepat",
+                    "Mata menjadi semakin segar dan sehat"
+                ],
+                answer: 1,
+                explanation: "Penggunaan gawai berlebihan mengurangi komunikasi tatap muka dengan keluarga serta mengganggu waktu belajar."
+            },
+            {
+                id: 21,
+                question: "Perhatikan gambar suasana ruang kelas di atas!\nSekolah mendidik murid bukan hanya agar pintar berhitung dan membaca, tetapi juga melatih tanggung jawab.\nContoh penerapan tanggung jawab murid di sekolah adalah ...",
+                image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&auto=format&fit=crop&q=80",
+                options: [
+                    "Datang terlambat setiap hari Senin",
+                    "Menyuruh teman mengerjakan tugas piketnya",
+                    "Meninggalkan sampah di dalam laci meja",
+                    "Melaksanakan tugas piket kelas dan mengumpulkan tugas tepat waktu"
+                ],
+                answer: 3,
+                explanation: "Melaksanakan piket dan menyelesaikan tugas tepat waktu adalah wujud nyata tanggung jawab siswa di sekolah."
+            },
+            {
+                id: 22,
+                question: "Perhatikan gambar interaksi sosial di atas!\nDi lingkungan sekitar kita tinggal warga dengan suku dan agama yang beragam.\nJika tetangga yang berbeda agama sedang merayakan hari besar keagamaannya, sikap toleransi yang benar adalah ...",
+                image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&auto=format&fit=crop&q=80",
+                options: [
+                    "Membuat kegaduhan di depan rumah mereka",
+                    "Menganggap budaya sendiri paling unggul dan mengejek yang lain",
+                    "Menghormati dan ikut menjaga ketenangan lingkungan agar mereka beribadah dengan nyaman",
+                    "Melarang tetangga bertamu"
+                ],
+                answer: 2,
+                explanation: "Toleransi antarumat beragama dan suku diwujudkan dengan saling menghormati serta menjaga kerukunan lingkungan."
+            },
+            {
+                id: 23,
+                question: "Seorang murid tunarungu berkomunikasi menggunakan bahasa isyarat atau tulisan saat membeli kebutuhan di toko.\nSebagai warga masyarakat yang baik, sikap pelayan toko yang mencerminkan interaksi sosial inklusif adalah ...",
+                options: [
+                    "Bersikap ramah, sabar, dan melayani dengan baik melalui isyarat atau catatan tertulis",
+                    "Menghindar dan tidak mau melayani pembeli tersebut",
+                    "Menertawakan cara berkomunikasinya",
+                    "Berbicara membelakangi pembeli"
+                ],
+                answer: 0,
+                explanation: "Masyarakat yang inklusif menghargai keberagaman cara berkomunikasi dan melayani setiap warga dengan ramah serta setara."
+            },
+            {
+                id: 24,
+                question: "Dalam rapat warga desa untuk menentukan jadwal kerja bakti, muncul dua pendapat yang berbeda mengenai hari pelaksanaannya.\nCara penyelesaian terbaik sesuai nilai musyawarah adalah ...",
+                options: [
+                    "Membubarkan rapat sambil marah-marah",
+                    "Berdiskusi dengan tenang untuk mencapai kesepakatan bersama (mufakat)",
+                    "Memaksakan pendapat sendiri kepada semua warga",
+                    "Tidak usah melakukan kerja bakti selamanya"
+                ],
+                answer: 1,
+                explanation: "Perbedaan pendapat dalam musyawarah diselesaikan melalui diskusi yang santun hingga mencapai mufakat demi kepentingan bersama."
+            },
+            {
+                id: 25,
+                question: "Perhatikan gambar fasilitas kesehatan desa di atas!\nKeberadaan Posyandu dan Puskesmas Pembantu di desa menunjukkan peran penting pemerintah daerah dalam bidang ...",
+                image: "https://images.unsplash.com/photo-1621525408631-18c0c8cccd13?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D?w=600&auto=format&fit=crop&q=80",
+                options: [
+                    "Hiburan dan pariwisata",
+                    "Perdagangan barang elektronik",
+                    "Transportasi kereta api",
+                    "Pelayanan kesehatan masyarakat"
+                ],
+                answer: 3,
+                explanation: "Posyandu dan Puskesmas merupakan sarana pelayanan kesehatan dasar bagi masyarakat di tingkat desa/kelurahan."
+            },
+            {
+                id: 26,
+                question: "Ketika desa tetangga mengalami musibah banjir, murid-murid sekolah menggalang bantuan berupa makanan dan pakaian layak pakai.\nTindakan tersebut merupakan wujud interaksi sosial yang didasari oleh sikap ...",
+                options: [
+                    "Persaingan antar sekolah",
+                    "Keinginan dipuji di media sosial",
+                    "Empati dan kepedulian sosial (gotong royong)",
+                    "Sikap acuh tak acuh terhadap sesama"
+                ],
+                answer: 2,
+                explanation: "Membantu korban bencana menunjukkan rasa empati, solidaritas, dan kepedulian sosial."
+            },
+            {
+                id: 27,
+                question: "Perbedaan ciri kehidupan sosial masyarakat di pedesaan dan perkotaan yang paling umum dijumpai adalah ...",
+                options: [
+                    "Di desa hubungan antarwarga cenderung lebih akrab dan sering gotong royong, sedangkan di kota jenis pekerjaan lebih beragam",
+                    "Di desa tidak ada aturan pemerintah, sedangkan di kota tidak ada sekolah",
+                    "Di desa semua warga bekerja di pabrik besar, sedangkan di kota semua bertani",
+                    "Masyarakat kota tidak pernah memerlukan kerja sama"
+                ],
+                answer: 0,
+                explanation: "Masyarakat desa dikenal dengan ikatan kekeluargaan dan gotong royong yang erat, sedangkan masyarakat kota memiliki jenis pekerjaan dan aktivitas ekonomi yang lebih beragam."
+            },
+            {
+                id: 28,
+                question: "Mengapa pengendara sepeda motor diwajibkan oleh peraturan lalu lintas untuk memakai helm standar SNI dan memiliki SIM?",
+                options: [
+                    "Agar motor terlihat lebih berat",
+                    "Untuk menjaga keselamatan pengendara dan ketertiban pengguna jalan lain",
+                    "Supaya jalan raya menjadi macet",
+                    "Hanya untuk hiasan semata"
+                ],
+                answer: 1,
+                explanation: "Aturan lalu lintas dibuat untuk melindungi keselamatan nyawa pengendara dan menjaga ketertiban umum di jalan raya."
+            },
+            {
+                id: 29,
+                question: "Warga negara yang taat membayar pajak membantu negara membiayai pembangunan.\nManfaat pajak tersebut bagi masyarakat luas adalah ...",
+                options: [
+                    "Hanya untuk memperkaya pejabat tertentu",
+                    "Membeli mainan mewah pribadi",
+                    "Mengurangi jumlah sekolah di daerah",
+                    "Membangun fasilitas umum seperti jalan raya, sekolah, jembatan, dan rumah sakit"
+                ],
+                answer: 3,
+                explanation: "Pajak yang dibayarkan warga digunakan negara untuk membiayai fasilitas publik seperti pendidikan, kesehatan, dan infrastruktur jalan."
+            },
+            {
+                id: 30,
+                question: "Perhatikan gambar keluarga di atas!\nJika seorang anak dididik jujur di keluarga, dilatih disiplin dan terampil di sekolah, maka ketika dewasa di masyarakat ia diharapkan menjadi ...",
+                image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&auto=format&fit=crop&q=80",
+                options: [
+                    "Warga yang selalu melanggar peraturan lalu lintas",
+                    "Orang yang bergantung sepenuhnya kepada tetangga",
+                    "Warga negara yang mandiri, taat aturan, dan bermanfaat bagi sesama",
+                    "Individu yang menjauhi kehidupan bermasyarakat"
+                ],
+                answer: 2,
+                explanation: "Tujuan akhir sosialisasi dari keluarga hingga sekolah adalah membentuk pribadi mandiri, taat norma, dan berguna bagi masyarakat."
+            }
+        ];
+
         // STEP 1: LOGIN PROCESS
         function processLogin() {
             const nameInput = document.getElementById('student-name').value.trim();
@@ -3362,6 +4695,9 @@
             if (subjectKey === 'inggris') return 'Bahasa Inggris';
             if (subjectKey === 'pancasila') return 'Pendidikan Pancasila';
             if (subjectKey === 'vokasi') return 'Keterampilan Vokasi';
+            if (subjectKey === 'indo_pengayaan') return 'Bahasa Indonesia (Pengayaan)';
+            if (subjectKey === 'matematika_pengayaan') return 'Matematika (Pengayaan)';
+            if (subjectKey === 'ips_pengayaan') return 'IPS Terpadu (Pengayaan)';
             return 'Ujian ASTS';
         }
 
@@ -3510,8 +4846,23 @@
             );
         }
 
-        // GET ACTIVE QUIZ DATA (Urutan Soal Asli Sesuai Per Tema)
-        function getRawSubjectData(key = currentSubject) {
+        // DAFTAR MAPEL & GET ACTIVE QUIZ DATA (Mendukung Edit Guru via localStorage)
+        const TEACHER_SUBJECTS = [
+            { key: 'indo', title: 'Bahasa Indonesia' },
+            { key: 'seni', title: 'Seni Budaya' },
+            { key: 'ipa', title: 'IPA Bergambar' },
+            { key: 'pkpbi', title: 'PKPBI (Persepsi Bunyi)' },
+            { key: 'matematika', title: 'Matematika' },
+            { key: 'ips', title: 'IPS Terpadu' },
+            { key: 'inggris', title: 'Bahasa Inggris' },
+            { key: 'pancasila', title: 'Pendidikan Pancasila' },
+            { key: 'vokasi', title: 'Keterampilan Vokasi' },
+            { key: 'indo_pengayaan', title: 'Bahasa Indonesia (Pengayaan)' },
+            { key: 'matematika_pengayaan', title: 'Matematika (Pengayaan)' },
+            { key: 'ips_pengayaan', title: 'IPS Terpadu (Pengayaan)' }
+        ];
+
+        function getBaseSubjectData(key = currentSubject) {
             if (key === 'indo') return quizDataIndo;
             if (key === 'seni') return quizDataSeni;
             if (key === 'ipa') return quizDataIPA;
@@ -3521,7 +4872,37 @@
             if (key === 'inggris') return quizDataInggris;
             if (key === 'pancasila') return quizDataPancasila;
             if (key === 'vokasi') return quizDataVokasi;
+            if (key === 'indo_pengayaan') return quizDataIndoPengayaan;
+            if (key === 'matematika_pengayaan') return quizDataMatematikaPengayaan;
+            if (key === 'ips_pengayaan') return quizDataIPSPengayaan;
             return quizDataIndo;
+        }
+
+        function getSubjectStorageKey(key) {
+            return `asts_custom_questions_${key}`;
+        }
+
+        function hasTeacherOverride(key) {
+            try {
+                return Boolean(localStorage.getItem(getSubjectStorageKey(key)));
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function getRawSubjectData(key = currentSubject) {
+            try {
+                const saved = localStorage.getItem(getSubjectStorageKey(key));
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                // Abaikan jika localStorage tidak tersedia atau rusak
+            }
+            return getBaseSubjectData(key);
         }
 
         function getActiveData() {
@@ -3625,16 +5006,7 @@
             const wrongCount = activeData.length - correctCount;
             const finalScore = Math.round((correctCount / activeData.length) * 100);
             
-            let mapelTitle = '';
-            if (currentSubject === 'indo') mapelTitle = 'Bahasa Indonesia';
-            else if (currentSubject === 'seni') mapelTitle = 'Seni Budaya';
-            else if (currentSubject === 'ipa') mapelTitle = 'IPA Bergambar';
-            else if (currentSubject === 'pkpbi') mapelTitle = 'PKPBI (Persepsi Bunyi)';
-            else if (currentSubject === 'matematika') mapelTitle = 'Matematika';
-            else if (currentSubject === 'ips') mapelTitle = 'IPS Terpadu';
-            else if (currentSubject === 'inggris') mapelTitle = 'Bahasa Inggris';
-            else if (currentSubject === 'pancasila') mapelTitle = 'Pendidikan Pancasila';
-            else if (currentSubject === 'vokasi') mapelTitle = 'Keterampilan Vokasi';
+            const mapelTitle = getSubjectTitleByKey(currentSubject);
 
             // Display Results
             document.getElementById('quiz-form').classList.add('hidden');
@@ -3858,6 +5230,688 @@
             const waUrl = `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
             
             window.open(waUrl, '_blank');
+        }
+
+        // ============================================================
+        // PANEL GURU: OTENTIKASI (PIN 2233), CEK, EDIT, CETAK PDF & WORD
+        // ============================================================
+        let isTeacherAuthenticated = false;
+        let teacherCurrentSubject = 'indo';
+        let teacherActiveTab = 'editor'; // 'editor' | 'preview'
+        let teacherEditIndex = -1; // -1 = mode tambah soal baru
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function openTeacherAuthModal() {
+            if (isTeacherAuthenticated) {
+                openTeacherPanel();
+                return;
+            }
+            const passInput = document.getElementById('teacher-panel-password');
+            if (passInput) {
+                passInput.value = '';
+                passInput.type = 'password';
+            }
+            const eyeIcon = document.getElementById('teacher-pass-eye');
+            if (eyeIcon) eyeIcon.className = 'fa-regular fa-eye';
+
+            document.getElementById('teacher-auth-modal').classList.remove('hidden');
+            setTimeout(() => {
+                if (passInput) passInput.focus();
+            }, 150);
+        }
+
+        function closeTeacherAuthModal() {
+            document.getElementById('teacher-auth-modal').classList.add('hidden');
+        }
+
+        function toggleTeacherPasswordVisibility() {
+            const passInput = document.getElementById('teacher-panel-password');
+            const eyeIcon = document.getElementById('teacher-pass-eye');
+            if (!passInput) return;
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                if (eyeIcon) eyeIcon.className = 'fa-regular fa-eye-slash';
+            } else {
+                passInput.type = 'password';
+                if (eyeIcon) eyeIcon.className = 'fa-regular fa-eye';
+            }
+        }
+
+        function verifyTeacherPassword() {
+            const passInput = document.getElementById('teacher-panel-password');
+            const entered = passInput ? passInput.value.trim() : '';
+            if (entered === TEACHER_UNLOCK_PIN) {
+                isTeacherAuthenticated = true;
+                closeTeacherAuthModal();
+                openTeacherPanel();
+            } else {
+                showModal("Password Guru Salah!", "Password akses Panel Guru tidak cocok. Silakan coba lagi.");
+                if (passInput) {
+                    passInput.value = '';
+                    passInput.focus();
+                }
+            }
+        }
+
+        function initTeacherSubjectSelect() {
+            const select = document.getElementById('teacher-subject-select');
+            if (!select) return;
+            select.innerHTML = TEACHER_SUBJECTS.map(item => {
+                const count = getRawSubjectData(item.key).length;
+                const editedMark = hasTeacherOverride(item.key) ? ' [Diedit]' : '';
+                return `<option value="${item.key}">${escapeHtml(item.title)} (${count} Soal)${editedMark}</option>`;
+            }).join('');
+            select.value = teacherCurrentSubject;
+        }
+
+        function openTeacherPanel() {
+            disableAntiCheat();
+            stopTimer();
+            ['login-section', 'subject-section', 'briefing-section', 'quiz-form', 'result-section'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            document.getElementById('teacher-section').classList.remove('hidden');
+            initTeacherSubjectSelect();
+            switchTeacherTab(teacherActiveTab);
+            renderTeacherWorkspace();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function exitTeacherPanel() {
+            document.getElementById('teacher-section').classList.add('hidden');
+            if (currentStudentName) {
+                document.getElementById('subject-section').classList.remove('hidden');
+            } else {
+                document.getElementById('login-section').classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function onTeacherSubjectChange() {
+            const select = document.getElementById('teacher-subject-select');
+            if (!select) return;
+            teacherCurrentSubject = select.value;
+            const searchInput = document.getElementById('teacher-search-input');
+            if (searchInput) searchInput.value = '';
+            renderTeacherWorkspace();
+        }
+
+        function switchTeacherTab(tabName) {
+            teacherActiveTab = tabName;
+            const editorView = document.getElementById('teacher-editor-view');
+            const printWrapper = document.getElementById('teacher-print-wrapper');
+            const btnEditor = document.getElementById('tab-btn-editor');
+            const btnPreview = document.getElementById('tab-btn-preview');
+
+            if (tabName === 'preview') {
+                editorView.classList.add('hidden');
+                printWrapper.classList.remove('hidden');
+                btnPreview.className = "px-4 py-2 rounded-xl font-extrabold text-xs bg-blue-700 text-white shadow-sm transition inline-flex items-center gap-1.5";
+                btnEditor.className = "px-4 py-2 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 transition inline-flex items-center gap-1.5";
+            } else {
+                editorView.classList.remove('hidden');
+                printWrapper.classList.add('hidden');
+                btnEditor.className = "px-4 py-2 rounded-xl font-extrabold text-xs bg-blue-700 text-white shadow-sm transition inline-flex items-center gap-1.5";
+                btnPreview.className = "px-4 py-2 rounded-xl font-extrabold text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 transition inline-flex items-center gap-1.5";
+            }
+            renderTeacherPrintPreview();
+        }
+
+        function getTeacherWorkingQuestions() {
+            return getRawSubjectData(teacherCurrentSubject).map(q => ({
+                ...q,
+                options: Array.isArray(q.options) ? [...q.options] : ['', '', '', '']
+            }));
+        }
+
+        function saveTeacherQuestionsList(list) {
+            const normalized = list.map((q, idx) => ({
+                ...q,
+                id: idx + 1
+            }));
+            try {
+                localStorage.setItem(getSubjectStorageKey(teacherCurrentSubject), JSON.stringify(normalized));
+            } catch (e) {
+                showModal("Peringatan Penyimpanan", "Browser tidak mengizinkan penyimpanan localStorage. Perubahan hanya berlaku selama halaman belum ditutup.");
+            }
+            initTeacherSubjectSelect();
+            renderTeacherWorkspace();
+        }
+
+        function renderTeacherWorkspace() {
+            const list = getRawSubjectData(teacherCurrentSubject);
+            const totalEl = document.getElementById('teacher-total-count');
+            if (totalEl) totalEl.innerText = list.length;
+
+            const badge = document.getElementById('teacher-override-badge');
+            if (badge) {
+                if (hasTeacherOverride(teacherCurrentSubject)) {
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            renderTeacherEditorList();
+            renderTeacherPrintPreview();
+        }
+
+        function renderTeacherEditorList() {
+            const container = document.getElementById('teacher-editor-view');
+            if (!container) return;
+            const list = getRawSubjectData(teacherCurrentSubject);
+            const includeKey = document.getElementById('teacher-include-key')?.checked ?? true;
+            const keyword = (document.getElementById('teacher-search-input')?.value || '').trim().toLowerCase();
+
+            const indexed = list.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+                if (!keyword) return true;
+                const haystack = [q.question, ...(q.options || []), q.explanation || ''].join(' ').toLowerCase();
+                return haystack.includes(keyword);
+            });
+
+            if (indexed.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 text-center border border-slate-200 text-slate-500 text-sm font-semibold">
+                        Tidak ada soal yang cocok dengan pencarian "${escapeHtml(keyword)}".
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = indexed.map(({ q, idx }) => {
+                const imgHtml = q.image
+                    ? `<div class="mb-3 rounded-2xl border border-slate-200 bg-white p-2 inline-block max-w-xs">
+                           <img src="${escapeHtml(q.image)}" alt="Gambar Soal ${idx + 1}" class="max-h-40 w-auto object-contain rounded-xl">
+                       </div>`
+                    : '';
+
+                const optsHtml = (q.options || []).map((opt, optIdx) => {
+                    const letter = String.fromCharCode(65 + optIdx);
+                    const isAns = includeKey && q.answer === optIdx;
+                    return `
+                        <div class="p-2.5 rounded-xl border text-xs flex items-start gap-2 ${isAns ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                            <span class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 font-extrabold ${isAns ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-600'}">${letter}</span>
+                            <span class="pt-0.5">${escapeHtml(opt)}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                const explanationHtml = includeKey && q.explanation
+                    ? `<div class="mt-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-slate-700">
+                           <strong class="text-amber-900"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Kunci (${String.fromCharCode(65 + q.answer)}) &amp; Pembahasan:</strong>
+                           <span class="ml-1">${escapeHtml(q.explanation)}</span>
+                       </div>`
+                    : '';
+
+                return `
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-xl bg-blue-100 text-blue-900 font-extrabold text-xs">Soal No. ${idx + 1}</span>
+                                ${q.image ? '<span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 font-bold text-[11px]"><i class="fa-regular fa-image mr-1"></i>Bergambar</span>' : ''}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="openTeacherEditModal(${idx})" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs border border-blue-200 transition inline-flex items-center gap-1">
+                                    <i class="fa-solid fa-pen"></i> Edit
+                                </button>
+                                <button type="button" onclick="deleteTeacherQuestion(${idx})" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs border border-rose-200 transition inline-flex items-center gap-1">
+                                    <i class="fa-solid fa-trash"></i> Hapus
+                                </button>
+                            </div>
+                        </div>
+                        ${imgHtml}
+                        <p class="text-sm font-bold text-slate-800 whitespace-pre-line mb-3 leading-relaxed">${escapeHtml(q.question)}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${optsHtml}</div>
+                        ${explanationHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openTeacherEditModal(index) {
+            const list = getRawSubjectData(teacherCurrentSubject);
+            const q = list[index];
+            if (!q) return;
+            teacherEditIndex = index;
+
+            document.getElementById('teacher-edit-modal-title').innerText = `Edit Soal No. ${index + 1}`;
+            document.getElementById('teacher-edit-modal-subtitle').innerText = getSubjectTitleByKey(teacherCurrentSubject);
+            document.getElementById('edit-q-text').value = q.question || '';
+            document.getElementById('edit-q-image').value = q.image || '';
+            document.getElementById('edit-q-opt0').value = (q.options && q.options[0]) || '';
+            document.getElementById('edit-q-opt1').value = (q.options && q.options[1]) || '';
+            document.getElementById('edit-q-opt2').value = (q.options && q.options[2]) || '';
+            document.getElementById('edit-q-opt3').value = (q.options && q.options[3]) || '';
+            document.getElementById('edit-q-answer').value = String(typeof q.answer === 'number' ? q.answer : 0);
+            document.getElementById('edit-q-explanation').value = q.explanation || '';
+
+            updateEditImagePreview();
+            document.getElementById('teacher-edit-modal').classList.remove('hidden');
+        }
+
+        function openTeacherAddModal() {
+            const list = getRawSubjectData(teacherCurrentSubject);
+            teacherEditIndex = -1;
+
+            document.getElementById('teacher-edit-modal-title').innerText = `Tambah Soal Baru (No. ${list.length + 1})`;
+            document.getElementById('teacher-edit-modal-subtitle').innerText = getSubjectTitleByKey(teacherCurrentSubject);
+            document.getElementById('edit-q-text').value = '';
+            document.getElementById('edit-q-image').value = '';
+            document.getElementById('edit-q-opt0').value = '';
+            document.getElementById('edit-q-opt1').value = '';
+            document.getElementById('edit-q-opt2').value = '';
+            document.getElementById('edit-q-opt3').value = '';
+            document.getElementById('edit-q-answer').value = '0';
+            document.getElementById('edit-q-explanation').value = '';
+
+            updateEditImagePreview();
+            document.getElementById('teacher-edit-modal').classList.remove('hidden');
+        }
+
+        function closeTeacherEditModal() {
+            document.getElementById('teacher-edit-modal').classList.add('hidden');
+        }
+
+        function updateEditImagePreview() {
+            const val = (document.getElementById('edit-q-image')?.value || '').trim();
+            const imgEl = document.getElementById('edit-q-image-preview');
+            const emptyEl = document.getElementById('edit-q-image-empty');
+            if (!imgEl || !emptyEl) return;
+
+            if (val) {
+                imgEl.src = val;
+                imgEl.classList.remove('hidden');
+                emptyEl.classList.add('hidden');
+            } else {
+                imgEl.src = '';
+                imgEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+            }
+        }
+
+        function saveTeacherQuestion() {
+            const questionText = document.getElementById('edit-q-text').value.trim();
+            const imageVal = document.getElementById('edit-q-image').value.trim();
+            const opts = [
+                document.getElementById('edit-q-opt0').value.trim(),
+                document.getElementById('edit-q-opt1').value.trim(),
+                document.getElementById('edit-q-opt2').value.trim(),
+                document.getElementById('edit-q-opt3').value.trim()
+            ];
+            const ansVal = parseInt(document.getElementById('edit-q-answer').value, 10) || 0;
+            const expVal = document.getElementById('edit-q-explanation').value.trim();
+
+            if (!questionText || opts.some(o => !o)) {
+                showModal("Data Belum Lengkap", "Pastikan pertanyaan dan seluruh pilihan A, B, C, D sudah diisi!");
+                return;
+            }
+
+            const working = getTeacherWorkingQuestions();
+            const updatedObj = {
+                id: teacherEditIndex >= 0 ? teacherEditIndex + 1 : working.length + 1,
+                question: questionText,
+                options: opts,
+                answer: ansVal,
+                explanation: expVal
+            };
+            if (imageVal) {
+                updatedObj.image = imageVal;
+            }
+
+            if (teacherEditIndex >= 0) {
+                working[teacherEditIndex] = updatedObj;
+            } else {
+                working.push(updatedObj);
+            }
+
+            closeTeacherEditModal();
+            saveTeacherQuestionsList(working);
+        }
+
+        function deleteTeacherQuestion(index) {
+            const list = getTeacherWorkingQuestions();
+            if (list.length <= 1) {
+                showModal("Tidak Dapat Menghapus", "Minimal harus ada 1 soal pada mata pelajaran ini.");
+                return;
+            }
+            showConfirmModal(
+                `Hapus Soal No. ${index + 1}?`,
+                "Soal yang dihapus dari daftar ini akan hilang sampai Anda menekan Reset Bawaan.",
+                () => {
+                    list.splice(index, 1);
+                    saveTeacherQuestionsList(list);
+                }
+            );
+        }
+
+        function resetTeacherSubject() {
+            const subjectTitle = getSubjectTitleByKey(teacherCurrentSubject);
+            showConfirmModal(
+                `Reset Soal ${subjectTitle}?`,
+                "Semua perubahan edit pada mata pelajaran ini akan dikembalikan ke daftar soal asli bawaan.",
+                () => {
+                    try {
+                        localStorage.removeItem(getSubjectStorageKey(teacherCurrentSubject));
+                    } catch (e) {}
+                    initTeacherSubjectSelect();
+                    renderTeacherWorkspace();
+                }
+            );
+        }
+
+        function buildExamPaperData() {
+            const list = getRawSubjectData(teacherCurrentSubject);
+            const mapelTitle = getSubjectTitleByKey(teacherCurrentSubject);
+            const includeKey = document.getElementById('teacher-include-key')?.checked ?? true;
+            return { list, mapelTitle, includeKey };
+        }
+
+        function renderTeacherPrintPreview() {
+            const area = document.getElementById('teacher-print-area');
+            if (!area) return;
+            const { list, mapelTitle, includeKey } = buildExamPaperData();
+
+            const questionsHtml = list.map((q, idx) => {
+                const imgHtml = q.image
+                    ? `<div class="my-2">
+                           <img src="${escapeHtml(q.image)}" alt="Gambar Soal ${idx + 1}" class="max-h-44 w-auto object-contain border border-slate-300 rounded p-1 bg-white">
+                       </div>`
+                    : '';
+
+                const longOpt = (q.options || []).some(o => o.length > 38);
+                const optsHtml = (q.options || []).map((opt, optIdx) => {
+                    const letter = String.fromCharCode(65 + optIdx);
+                    return `<div class="text-[13px] leading-snug py-0.5"><span class="font-bold mr-1">${letter}.</span>${escapeHtml(opt)}</div>`;
+                }).join('');
+
+                return `
+                    <div class="print-question-item mb-4 pb-2 border-b border-slate-100">
+                        <div class="flex items-start gap-2">
+                            <span class="font-bold text-[13px] min-w-[24px]">${idx + 1}.</span>
+                            <div class="flex-1">
+                                ${imgHtml}
+                                <p class="text-[13px] leading-relaxed whitespace-pre-line font-medium text-slate-900">${escapeHtml(q.question)}</p>
+                                <div class="mt-1.5 grid ${longOpt ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'} gap-x-6 gap-y-0.5 pl-1">
+                                    ${optsHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const answerKeyHtml = includeKey ? `
+                <div class="print-page-break pt-6 mt-6 border-t-2 border-dashed border-slate-300">
+                    <h3 class="text-center font-bold text-base uppercase tracking-wide mb-1">KUNCI JAWABAN &amp; PEMBAHASAN</h3>
+                    <p class="text-center text-xs text-slate-600 mb-4">Mata Pelajaran: ${escapeHtml(mapelTitle)} | Jumlah: ${list.length} Soal</p>
+                    <table class="w-full border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100">
+                                <th class="border border-slate-400 px-2 py-1.5 text-center w-12">No.</th>
+                                <th class="border border-slate-400 px-2 py-1.5 text-center w-16">Kunci</th>
+                                <th class="border border-slate-400 px-3 py-1.5 text-left">Pembahasan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${list.map((q, idx) => `
+                                <tr>
+                                    <td class="border border-slate-300 px-2 py-1 text-center font-bold">${idx + 1}</td>
+                                    <td class="border border-slate-300 px-2 py-1 text-center font-bold">${String.fromCharCode(65 + q.answer)}</td>
+                                    <td class="border border-slate-300 px-3 py-1">${escapeHtml(q.explanation || '-')}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            ` : '';
+
+            area.innerHTML = `
+                <!-- Kop Surat Sekolah -->
+                <div class="flex items-center gap-4 pb-3 mb-4 border-b-4 border-double border-slate-900">
+                    <img src="logo.png" onerror="this.onerror=null; this.src='https://slbn2pemalang.sch.id/assets/img/logo.png';" alt="Logo Sekolah" class="w-16 h-16 object-contain flex-shrink-0">
+                    <div class="flex-1 text-center">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Pemerintah Provinsi Jawa Tengah &bull; Dinas Pendidikan dan Kebudayaan</div>
+                        <div class="text-lg sm:text-xl font-black uppercase tracking-wide text-slate-900">SLB NEGERI 2 PEMALANG</div>
+                        <div class="text-xs font-bold text-slate-700">Asesmen Sumatif Tengah Semester (ASTS) &bull; Jenjang SMPLB Tunarungu</div>
+                    </div>
+                </div>
+
+                <!-- Identitas Naskah Soal -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs mb-5 p-3 rounded-lg border border-slate-400 bg-slate-50/50">
+                    <div><span class="font-bold inline-block w-28">Mata Pelajaran</span>: <strong>${escapeHtml(mapelTitle)}</strong></div>
+                    <div><span class="font-bold inline-block w-28">Nama Siswa</span>: ..................................................</div>
+                    <div><span class="font-bold inline-block w-28">Jumlah Soal</span>: ${list.length} Butir Pilihan Ganda (A–D)</div>
+                    <div><span class="font-bold inline-block w-28">Kelas / No.</span>: .................. / ...........................</div>
+                    <div><span class="font-bold inline-block w-28">Alokasi Waktu</span>: 60 Menit</div>
+                    <div><span class="font-bold inline-block w-28">Hari / Tanggal</span>: ..................................................</div>
+                </div>
+
+                <p class="text-xs font-bold italic text-slate-700 mb-4">
+                    Petunjuk: Perhatikan gambar dan bacaan dengan teliti, lalu berilah tanda silang (X) pada huruf A, B, C, atau D di depan jawaban yang paling benar!
+                </p>
+
+                <!-- Daftar Soal -->
+                <div>
+                    ${questionsHtml}
+                </div>
+
+                ${answerKeyHtml}
+            `;
+        }
+
+        function printTeacherExam() {
+            renderTeacherPrintPreview();
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+
+        function resolveAbsoluteUrl(src) {
+            try {
+                return new URL(src, window.location.href).href;
+            } catch (e) {
+                return src;
+            }
+        }
+
+        function convertImageToPngDataUrl(src, maxWidth = 320) {
+            return new Promise((resolve) => {
+                const absUrl = resolveAbsoluteUrl(src);
+                const img = new Image();
+                if (!absUrl.startsWith('file:')) {
+                    img.crossOrigin = 'anonymous';
+                }
+                const timer = setTimeout(() => resolve(absUrl), 2500);
+                img.onload = () => {
+                    clearTimeout(timer);
+                    try {
+                        const scale = img.naturalWidth > maxWidth ? (maxWidth / img.naturalWidth) : 1;
+                        const w = Math.max(1, Math.round(img.naturalWidth * scale));
+                        const h = Math.max(1, Math.round(img.naturalHeight * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/png'));
+                    } catch (err) {
+                        resolve(absUrl);
+                    }
+                };
+                img.onerror = () => {
+                    clearTimeout(timer);
+                    resolve(absUrl);
+                };
+                img.src = absUrl;
+            });
+        }
+
+        async function exportTeacherWord() {
+            const { list, mapelTitle, includeKey } = buildExamPaperData();
+
+            // Kumpulkan dan konversi gambar unik ke Data URL bila memungkinkan agar rapi di Microsoft Word
+            const uniqueSrcs = new Set(['logo.png']);
+            list.forEach(q => {
+                if (q.image) uniqueSrcs.add(q.image);
+            });
+            const srcMap = {};
+            await Promise.all(Array.from(uniqueSrcs).map(async (src) => {
+                srcMap[src] = await convertImageToPngDataUrl(src, src === 'logo.png' ? 120 : 320);
+            }));
+
+            const logoSrc = srcMap['logo.png'] || resolveAbsoluteUrl('logo.png');
+
+            const questionsWordHtml = list.map((q, idx) => {
+                const qTextFormatted = escapeHtml(q.question).replace(/\n/g, '<br/>');
+                const imgBlock = q.image
+                    ? `<div style="margin:6pt 0;"><img src="${escapeHtml(srcMap[q.image] || resolveAbsoluteUrl(q.image))}" width="260" style="max-width:260px;height:auto;border:1px solid #cbd5e1;padding:3pt;" /></div>`
+                    : '';
+
+                const longOpt = (q.options || []).some(o => o.length > 38);
+                let optsBlock = '';
+                if (longOpt) {
+                    optsBlock = (q.options || []).map((opt, optIdx) => {
+                        const letter = String.fromCharCode(65 + optIdx);
+                        return `<div style="margin:2pt 0;font-size:10.5pt;"><b>${letter}.</b> ${escapeHtml(opt)}</div>`;
+                    }).join('');
+                } else {
+                    const opts = q.options || [];
+                    optsBlock = `
+                        <table border="0" cellpadding="2" cellspacing="0" width="100%" style="border-collapse:collapse;font-size:10.5pt;margin-top:3pt;">
+                            <tr>
+                                <td width="50%" valign="top"><b>A.</b> ${escapeHtml(opts[0] || '')}</td>
+                                <td width="50%" valign="top"><b>B.</b> ${escapeHtml(opts[1] || '')}</td>
+                            </tr>
+                            <tr>
+                                <td width="50%" valign="top"><b>C.</b> ${escapeHtml(opts[2] || '')}</td>
+                                <td width="50%" valign="top"><b>D.</b> ${escapeHtml(opts[3] || '')}</td>
+                            </tr>
+                        </table>
+                    `;
+                }
+
+                return `
+                    <table border="0" cellpadding="2" cellspacing="0" width="100%" style="border-collapse:collapse;margin-bottom:10pt;page-break-inside:avoid;">
+                        <tr>
+                            <td width="24" valign="top" style="font-size:11pt;font-weight:bold;">${idx + 1}.</td>
+                            <td valign="top" style="font-size:11pt;line-height:1.35;">
+                                ${imgBlock}
+                                <div>${qTextFormatted}</div>
+                                ${optsBlock}
+                            </td>
+                        </tr>
+                    </table>
+                `;
+            }).join('');
+
+            const keyWordHtml = includeKey ? `
+                <br clear="all" style="page-break-before:always" />
+                <div style="text-align:center;font-size:13pt;font-weight:bold;margin-bottom:4pt;">KUNCI JAWABAN &amp; PEMBAHASAN</div>
+                <div style="text-align:center;font-size:10pt;color:#334155;margin-bottom:10pt;">Mata Pelajaran: ${escapeHtml(mapelTitle)} | Jumlah: ${list.length} Soal</div>
+                <table border="1" cellpadding="5" cellspacing="0" width="100%" style="border-collapse:collapse;border:1px solid #475569;font-size:10pt;">
+                    <tr style="background-color:#f1f5f9;">
+                        <th width="40" align="center">No.</th>
+                        <th width="50" align="center">Kunci</th>
+                        <th align="left">Pembahasan</th>
+                    </tr>
+                    ${list.map((q, idx) => `
+                        <tr>
+                            <td align="center"><b>${idx + 1}</b></td>
+                            <td align="center"><b>${String.fromCharCode(65 + q.answer)}</b></td>
+                            <td>${escapeHtml(q.explanation || '-')}</td>
+                        </tr>
+                    `).join('')}
+                </table>
+            ` : '';
+
+            const wordDocumentHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:w="urn:schemas-microsoft-com:office:word"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8" />
+                    <title>Naskah Soal ASTS - ${escapeHtml(mapelTitle)}</title>
+                    <!--[if gte mso 9]>
+                    <xml>
+                        <w:WordDocument>
+                            <w:View>Print</w:View>
+                            <w:Zoom>100</w:Zoom>
+                            <w:DoNotOptimizeForBrowser/>
+                        </w:WordDocument>
+                    </xml>
+                    <![endif]-->
+                    <style>
+                        @page WordSection1 {
+                            size: 21cm 29.7cm;
+                            margin: 1.5cm 1.5cm 1.5cm 1.5cm;
+                        }
+                        div.WordSection1 { page: WordSection1; }
+                        body { font-family: Arial, sans-serif; color: #000000; }
+                    </style>
+                </head>
+                <body>
+                    <div class="WordSection1">
+                        <table border="0" cellpadding="4" cellspacing="0" width="100%" style="border-collapse:collapse;border-bottom:3pt double #000000;margin-bottom:10pt;">
+                            <tr>
+                                <td width="72" align="center" valign="middle">
+                                    <img src="${escapeHtml(logoSrc)}" width="62" height="62" />
+                                </td>
+                                <td align="center" valign="middle">
+                                    <div style="font-size:10pt;font-weight:bold;">PEMERINTAH PROVINSI JAWA TENGAH &bull; DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
+                                    <div style="font-size:15pt;font-weight:bold;">SLB NEGERI 2 PEMALANG</div>
+                                    <div style="font-size:10pt;font-weight:bold;">ASESMEN SUMATIF TENGAH SEMESTER (ASTS) &bull; SMPLB TUNARUNGU</div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table border="1" cellpadding="5" cellspacing="0" width="100%" style="border-collapse:collapse;border:1px solid #64748b;font-size:10pt;margin-bottom:10pt;">
+                            <tr>
+                                <td width="50%"><b>Mata Pelajaran:</b> ${escapeHtml(mapelTitle)}</td>
+                                <td width="50%"><b>Nama Siswa:</b> ........................................</td>
+                            </tr>
+                            <tr>
+                                <td><b>Jumlah Soal:</b> ${list.length} Pilihan Ganda (A–D)</td>
+                                <td><b>Kelas / No.:</b> ............... / .....................</td>
+                            </tr>
+                            <tr>
+                                <td><b>Alokasi Waktu:</b> 60 Menit</td>
+                                <td><b>Hari / Tanggal:</b> ........................................</td>
+                            </tr>
+                        </table>
+
+                        <p style="font-size:10pt;font-style:italic;margin-bottom:10pt;">
+                            <b>Petunjuk:</b> Perhatikan gambar dan bacaan dengan teliti, lalu berilah tanda silang (X) pada huruf A, B, C, atau D di depan jawaban yang paling benar!
+                        </p>
+
+                        ${questionsWordHtml}
+                        ${keyWordHtml}
+                    </div>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', wordDocumentHtml], { type: 'application/msword;charset=utf-8' });
+            const safeName = mapelTitle.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Naskah_Soal_ASTS_${safeName}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
     </script>
 </body>
