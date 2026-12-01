@@ -260,6 +260,21 @@
                             <span>Mulai Ujian <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-1"></i></span>
                         </div>
                     </button>
+
+                    <!-- Opsi 9: Keterampilan Vokasi -->
+                    <button onclick="selectSubject('vokasi')" class="group p-5 bg-gradient-to-br from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-200 rounded-2xl transition text-left flex flex-col justify-between shadow-sm hover:shadow-md">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-lg mb-3 shadow-md group-hover:scale-105 transition transform">
+                                <i class="fa-solid fa-scissors"></i>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-800 group-hover:text-emerald-900">Keterampilan Vokasi</h3>
+                            <p class="text-[11px] text-slate-500 mt-1">Memasak, Menjahit, Pangkas Rambut, & Tata Rias (35 Soal | Bergambar)</p>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between font-bold text-xs text-emerald-800">
+                            <span class="inline-flex items-center gap-1 bg-white/80 px-2 py-0.5 rounded-lg border border-emerald-200 text-[11px] text-slate-600"><i class="fa-solid fa-lock text-amber-500"></i> Butuh Token</span>
+                            <span>Mulai Ujian <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-1"></i></span>
+                        </div>
+                    </button>
                 </div>
 
                 <div class="mt-6 pt-4 border-t border-slate-100 text-center">
@@ -584,7 +599,7 @@
                             <i class="fa-solid fa-paper-plane text-violet-600"></i> Kirim Jawaban & Nilai
                         </h4>
                         <p class="text-slate-600 text-[11px] sm:text-xs mt-0.5 leading-relaxed">
-                            Setelah 30 soal selesai dijawab, tekan <strong>"Kirim & Lihat Hasil Ujian"</strong>. Nilai akan muncul dan otomatis tersimpan di data guru atau bisa dikirim ke WhatsApp Guru.
+                            Setelah semua soal selesai dijawab, tekan <strong>"Kirim & Lihat Hasil Ujian"</strong>. Nilai akan muncul dan otomatis tersimpan di data guru atau bisa dikirim ke WhatsApp Guru.
                         </p>
                     </div>
                 </div>
@@ -2878,6 +2893,443 @@
             }
         ];
 
+        // DATA SOAL KETERAMPILAN VOKASI (35 SOAL: MEMASAK, MENJAHIT, PANGKAS RAMBUT, TATA RIAS)
+        const quizDataVokasi = [
+            // BAGIAN 1: KETERAMPILAN MEMASAK (Soal 1 - 9)
+            {
+                id: 1,
+                question: "Perhatikan gambar alat dapur di atas!\nNama alat tersebut adalah pengocok manual (whisk).\nAlat ini digunakan untuk ...",
+                image: "gambar/vokasi_memasak_whisk.jpg",
+                options: [
+                    "Memotong daging dan sayuran keras",
+                    "Menggoreng ikan di atas kompor",
+                    "Mengocok telur dan mencampur adonan",
+                    "Menyaring ampas teh dan kopi"
+                ],
+                answer: 2,
+                explanation: "Pengocok manual (whisk) digunakan untuk mengocok telur, krim, dan mencampur adonan agar merata."
+            },
+            {
+                id: 2,
+                question: "Sebelum mulai memasak di dapur, hal pertama yang wajib kita lakukan agar makanan tetap bersih dan higienis adalah ...",
+                options: [
+                    "Langsung menyalakan api kompor",
+                    "Mencuci tangan dengan sabun dan memakai celemek",
+                    "Memakai sepatu kotor di dalam dapur",
+                    "Bermain air di dekat wajan panas"
+                ],
+                answer: 1,
+                explanation: "Mencuci tangan dengan sabun dan memakai celemek menjaga kebersihan diri dan mencegah kuman masuk ke makanan."
+            },
+            {
+                id: 3,
+                question: "Saat memotong sayuran seperti wortel atau sawi menggunakan pisau, alas yang tepat digunakan agar meja dapur tidak rusak adalah ...",
+                options: [
+                    "Piring kaca tipis",
+                    "Kertas koran bekas",
+                    "Taplak meja kain",
+                    "Talenan"
+                ],
+                answer: 3,
+                explanation: "Talenan berfungsi sebagai alas memotong bahan makanan agar pisau tetap tajam, aman, dan meja tidak tergores."
+            },
+            {
+                id: 4,
+                question: "Cara memasak bahan makanan menggunakan air yang dipanaskan hingga mendidih di dalam panci disebut ...",
+                options: [
+                    "Merebus",
+                    "Menggoreng",
+                    "Membakar",
+                    "Memanggang"
+                ],
+                answer: 0,
+                explanation: "Merebus adalah teknik memasak bahan makanan dalam air atau kaldu mendidih di dalam panci."
+            },
+            {
+                id: 5,
+                question: "Saat menggoreng tahu atau tempe menggunakan minyak panas di wajan, alat yang digunakan untuk membalik agar tangan tidak terkena minyak adalah ...",
+                options: [
+                    "Garpu plastik tipis",
+                    "Sendok teh kecil",
+                    "Sodet atau spatula",
+                    "Talenan kayu"
+                ],
+                answer: 2,
+                explanation: "Sodet atau spatula bertangkai panjang membantu membalik gorengan dengan aman tanpa mengenai minyak panas."
+            },
+            {
+                id: 6,
+                question: "Sayuran segar yang baru dibeli dari pasar harus dicuci di bawah air mengalir sebelum dimasak.\nTujuan mencuci sayuran tersebut adalah ...",
+                options: [
+                    "Agar sayuran cepat layu",
+                    "Menghilangkan kotoran, debu, dan sisa tanah",
+                    "Membuat rasa sayuran menjadi asin",
+                    "Mengubah warna sayuran"
+                ],
+                answer: 1,
+                explanation: "Mencuci sayuran di bawah air mengalir menghilangkan debu, tanah, dan kotoran sebelum diolah."
+            },
+            {
+                id: 7,
+                question: "Jika resep kue membutuhkan tepung terigu sebanyak 250 gram, alat yang tepat untuk mengukurnya adalah ...",
+                options: [
+                    "Penggaris besi",
+                    "Gelas ukur air",
+                    "Sendok sayur",
+                    "Timbangan dapur"
+                ],
+                answer: 3,
+                explanation: "Timbangan dapur digunakan untuk mengukur berat bahan kering seperti tepung dan gula dalam satuan gram."
+            },
+            {
+                id: 8,
+                question: "Setelah selesai memasak menggunakan kompor gas, langkah keselamatan yang harus segera dilakukan adalah ...",
+                options: [
+                    "Mematikan kompor gas dengan benar hingga posisi mati (OFF)",
+                    "Membiarkan api menyala kecil",
+                    "Menutup panci tanpa mematikan kompor",
+                    "Menyiram kompor dengan air dingin"
+                ],
+                answer: 0,
+                explanation: "Memastikan kompor gas dimatikan sampai posisi OFF mencegah kebocoran gas dan bahaya kebakaran."
+            },
+            {
+                id: 9,
+                question: "Untuk mengangkat panci yang masih panas dari atas kompor agar tangan tidak melepuh, kita sebaiknya menggunakan ...",
+                options: [
+                    "Tangan kosong langsung",
+                    "Kantong plastik tipis",
+                    "Kain cempal atau sarung tangan anti panas",
+                    "Kertas tisu basah"
+                ],
+                answer: 2,
+                explanation: "Kain cempal atau sarung tangan dapur melindungi telapak tangan dari panas panci."
+            },
+
+            // BAGIAN 2: KETERAMPILAN MENJAHIT (Soal 10 - 18)
+            {
+                id: 10,
+                question: "Perhatikan gambar alat menjahit di atas!\nNama alat tersebut adalah meteran kain (pita ukur).\nKegunaan alat ini dalam keterampilan menjahit adalah ...",
+                image: "gambar/vokasi_menjahit_meteran.jpg",
+                options: [
+                    "Memotong kain pola",
+                    "Mengukur ukuran badan dan panjang kain",
+                    "Menyetrika pakaian agar licin",
+                    "Memasang kancing baju"
+                ],
+                answer: 1,
+                explanation: "Meteran kain (pita ukur) digunakan untuk mengukur lingkar badan, panjang lengan, dan ukuran kain secara tepat."
+            },
+            {
+                id: 11,
+                question: "Perhatikan gambar jahitan tangan di atas!\nJahitan lurus sederhana yang jaraknya renggang dan berfungsi menyatukan kain sementara sebelum dijahit mesin disebut ...",
+                image: "gambar/vokasi_menjahit_jelujur.jpg",
+                options: [
+                    "Tusuk jelujur",
+                    "Tusuk silang",
+                    "Tusuk feston",
+                    "Tusuk rantai"
+                ],
+                answer: 0,
+                explanation: "Tusuk jelujur berbentuk garis putus-putus lurus dan digunakan untuk menyatukan kain sementara atau memberi tanda."
+            },
+            {
+                id: 12,
+                question: "Dalam keterampilan menjahit, gunting kain yang tajam tidak boleh digunakan untuk memotong kertas atau kawat karena dapat menyebabkan ...",
+                options: [
+                    "Kain menjadi berubah warna",
+                    "Benang mudah putus saat dipasang",
+                    "Jarum jahit menjadi bengkok",
+                    "Gunting menjadi cepat tumpul"
+                ],
+                answer: 3,
+                explanation: "Memotong kertas atau benda keras membuat mata pisau gunting kain cepat tumpul sehingga tidak rapi saat memotong kain."
+            },
+            {
+                id: 13,
+                question: "Jarum kecil yang ujung kepalanya berwarna dan digunakan untuk menahan pola atau kain agar tidak bergeser saat akan dipotong disebut ...",
+                options: [
+                    "Jarum rajut",
+                    "Jarum kasur",
+                    "Jarum pentul",
+                    "Jarum sulam"
+                ],
+                answer: 2,
+                explanation: "Jarum pentul memiliki kepala bulat berwarna agar mudah dilihat dan dipakai menyematkan pola pada kain."
+            },
+            {
+                id: 14,
+                question: "Jika hasil jahitan pada kain salah atau miring, alat khusus yang digunakan untuk membuka dan melepas jahitan dengan rapi tanpa merusak kain adalah ...",
+                options: [
+                    "Kapur jahit",
+                    "Pendedel benang",
+                    "Penggaris siku",
+                    "Bantalan jarum"
+                ],
+                answer: 1,
+                explanation: "Pendedel benang (seam ripper) memiliki ujung runcing kecil untuk memutus benang jahitan yang salah tanpa merobek kain."
+            },
+            {
+                id: 15,
+                question: "Untuk membuat garis tanda pola pada permukaan kain sebelum digunting agar tandanya mudah hilang saat dicuci, kita menggunakan ...",
+                options: [
+                    "Spidol permanen",
+                    "Cat minyak",
+                    "Lem kertas",
+                    "Kapur jahit"
+                ],
+                answer: 3,
+                explanation: "Kapur jahit dipakai menandai garis pola di atas kain dan bekasnya mudah dibersihkan atau hilang saat dicuci."
+            },
+            {
+                id: 16,
+                question: "Saat menjahit tangan pada kain yang agak tebal, jari tengah sebaiknya memakai tudung jari (bidal) agar ...",
+                options: [
+                    "Jari tangan tidak tertusuk pangkal jarum",
+                    "Benang tidak kusut",
+                    "Kain cepat kering",
+                    "Jari tampak lebih panjang"
+                ],
+                answer: 0,
+                explanation: "Bidal melindungi jari saat mendorong jarum menembus kain yang tebal."
+            },
+            {
+                id: 17,
+                question: "Bagian pada mesin jahit listrik yang ditekan menggunakan kaki untuk mengatur cepat atau lambatnya jahitan disebut ...",
+                options: [
+                    "Tiang benang",
+                    "Sekoci bawah",
+                    "Pedal (injakan kaki)",
+                    "Jarum mesin"
+                ],
+                answer: 2,
+                explanation: "Pedal diinjak dengan kaki untuk menjalankan motor mesin jahit listrik dan mengatur kecepatannya."
+            },
+            {
+                id: 18,
+                question: "Setelah selesai menjahit dengan tangan, jarum jahit dan jarum pentul sebaiknya disimpan dengan rapi di ...",
+                options: [
+                    "Lantai ruang kelas",
+                    "Bantalan jarum (pin cushion) atau kotak jahit tertutup",
+                    "Atas kursi tempat duduk",
+                    "Saku celana tanpa penutup"
+                ],
+                answer: 1,
+                explanation: "Menyimpan jarum di bantalan jarum atau kotak tertutup mencegah jarum hilang dan melukai orang lain."
+            },
+
+            // BAGIAN 3: KETERAMPILAN PANGKAS RAMBUT (Soal 19 - 27)
+            {
+                id: 19,
+                question: "Perhatikan gambar peralatan pangkas rambut di atas!\nKedua alat utama yang tampak pada gambar adalah ...",
+                image: "gambar/vokasi_pangkas_gunting_sisir.jpg",
+                options: [
+                    "Pisau cukur dan handuk",
+                    "Catok rambut dan pengering rambut",
+                    "Kuas bedak dan cermin",
+                    "Gunting pangkas dan sisir potong"
+                ],
+                answer: 3,
+                explanation: "Gunting pangkas dan sisir potong merupakan pasangan alat dasar untuk merapikan dan memotong rambut."
+            },
+            {
+                id: 20,
+                question: "Perhatikan gambar pelanggan di kursi pangkas rambut di atas!\nKain penutup badan berwarna biru yang dipasangkan di leher pelanggan disebut kain kep (cape).\nFungsi utama kain kep tersebut adalah ...",
+                image: "gambar/vokasi_pangkas_cape.jpg",
+                options: [
+                    "Melindungi baju pelanggan agar tidak terkena potongan rambut",
+                    "Menghangatkan badan pelanggan",
+                    "Mengeringkan rambut yang basah",
+                    "Menghias kursi pangkas rambut"
+                ],
+                answer: 0,
+                explanation: "Kain kep (haircut cape) dipasang menutupi bahu dan baju pelanggan supaya potongan rambut tidak menempel di pakaian."
+            },
+            {
+                id: 21,
+                question: "Sebelum memasang kain kep (cape) di leher pelanggan, pemangkas rambut memasangkan kertas leher (neck paper) agar ...",
+                options: [
+                    "Leher pelanggan menjadi lebih wangi",
+                    "Rambut pelanggan tumbuh lebih cepat",
+                    "Kain kep tetap bersih dan potongan rambut tidak masuk ke baju",
+                    "Pelanggan tidak merasa mengantuk"
+                ],
+                answer: 2,
+                explanation: "Kertas leher menjaga kebersihan area leher, mencegah gatal dari potongan rambut halus, dan menahan rambut agar tidak masuk ke kerah baju."
+            },
+            {
+                id: 22,
+                question: "Alat listrik yang sering digunakan untuk merapikan rambut bagian samping dan belakang kepala agar hasilnya rata dan pendek disebut ...",
+                options: [
+                    "Hair dryer",
+                    "Clipper (mesin cukur rambut)",
+                    "Catokan rambut",
+                    "Rol rambut"
+                ],
+                answer: 1,
+                explanation: "Clipper atau mesin cukur rambut memudahkan pemangkasan bagian samping dan belakang kepala secara rapi dan merata."
+            },
+            {
+                id: 23,
+                question: "Sebelum memotong rambut menggunakan gunting, rambut pelanggan disemprot sedikit air menggunakan botol semprotan (spray) supaya ...",
+                options: [
+                    "Rambut menjadi lengket",
+                    "Lantai menjadi basah dan licin",
+                    "Gunting menjadi cepat berkarat",
+                    "Rambut mudah disisir, rapi, dan mudah dipotong"
+                ],
+                answer: 3,
+                explanation: "Rambut yang sedikit lembap tidak mudah beterbangan, lebih tertata saat disisir, dan mudah dipotong sesuai garis."
+            },
+            {
+                id: 24,
+                question: "Setelah selesai memangkas rambut, alat berbulu lembut yang digunakan untuk membersihkan sisa potongan rambut halus di leher dan telinga pelanggan adalah ...",
+                options: [
+                    "Kuas pembersih leher (neck brush)",
+                    "Sikat lantai kasar",
+                    "Sisir sasak",
+                    "Gunting penipis"
+                ],
+                answer: 0,
+                explanation: "Kuas pembersih leher memiliki bulu lembut untuk menyapu sisa potongan rambut dari leher, bahu, dan sekitar telinga pelanggan."
+            },
+            {
+                id: 25,
+                question: "Sisir, gunting, dan mata clipper yang selesai dipakai memangkas rambut pelanggan harus segera dibersihkan dan disterilkan dengan cairan pembersih agar ...",
+                options: [
+                    "Alat terlihat lebih mahal",
+                    "Rambut pelanggan berubah warna",
+                    "Terhindar dari penularan kotoran dan penyakit kulit kepala",
+                    "Gunting tidak perlu disimpan lagi"
+                ],
+                answer: 2,
+                explanation: "Membersihkan dan mensterilkan alat pangkas setiap selesai digunakan menjaga higienitas serta mencegah penularan infeksi kulit kepala."
+            },
+            {
+                id: 26,
+                question: "Saat merapikan rambut di sekitar daun telinga pelanggan menggunakan gunting, sikap yang harus dilakukan pemangkas adalah ...",
+                options: [
+                    "Memotong dengan tergesa-gesa sambil melihat ponsel",
+                    "Bekerja pelan, hati-hati, dan menahan telinga dengan lembut",
+                    "Meminta pelanggan bergerak terus-menerus",
+                    "Menggunakan gunting kain yang besar"
+                ],
+                answer: 1,
+                explanation: "Area sekitar telinga sangat sensitif sehingga pemangkas harus bekerja pelan, fokus, dan melindungi telinga pelanggan dengan tangan."
+            },
+            {
+                id: 27,
+                question: "Setelah pelanggan selesai dipangkas dan turun dari kursi, tindakan kebersihan yang harus dilakukan di ruang praktik pangkas rambut adalah ...",
+                options: [
+                    "Membiarkan potongan rambut menumpuk di lantai",
+                    "Menyiram kursi dengan air sabun",
+                    "Melempar gunting ke atas meja",
+                    "Menyapu potongan rambut di lantai dan membuangnya ke tempat sampah"
+                ],
+                answer: 3,
+                explanation: "Menyapu potongan rambut dan merapikan area kerja membuat ruang praktik tetap bersih, aman, dan nyaman bagi pelanggan berikutnya."
+            },
+
+            // BAGIAN 4: KETERAMPILAN TATA RIAS (Soal 28 - 35)
+            {
+                id: 28,
+                question: "Perhatikan gambar alat tata rias di atas!\nAlat tersebut adalah kuas besar dan bedak padat.\nKegunaan kuas besar (powder brush) pada gambar adalah untuk ...",
+                image: "gambar/vokasi_tatarias_kuas_bedak.jpg",
+                options: [
+                    "Mengaplikasikan bedak ke wajah secara merata dan lembut",
+                    "Menyisir rambut yang kusut",
+                    "Menggambar garis alis yang tipis",
+                    "Mengecat kuku jari tangan"
+                ],
+                answer: 0,
+                explanation: "Kuas bedak (powder brush) berbulu lembut dan besar digunakan untuk meratakan bedak di seluruh wajah dengan halus."
+            },
+            {
+                id: 29,
+                question: "Langkah pertama yang wajib dilakukan sebelum mengoleskan alas bedak (foundation) dan kosmetik pada wajah adalah ...",
+                options: [
+                    "Langsung memakai lipstik tebal",
+                    "Menyisir rambut dengan gel",
+                    "Membersihkan wajah terlebih dahulu agar bebas dari debu dan minyak",
+                    "Langsung memakai perona pipi"
+                ],
+                answer: 2,
+                explanation: "Wajah yang bersih sebelum dirias membuat kosmetik menempel lebih baik, tahan lama, dan mencegah timbulnya jerawat."
+            },
+            {
+                id: 30,
+                question: "Setelah wajah bersih, penggunaan pelembap (moisturizer) sebelum merias wajah bermanfaat untuk ...",
+                options: [
+                    "Membuat kulit wajah terasa kering",
+                    "Menjaga kelembapan kulit agar riasan menempel rapi dan tidak pecah",
+                    "Menghapus warna alis",
+                    "Membuat wajah berminyak berlebihan"
+                ],
+                answer: 1,
+                explanation: "Pelembap menjaga kulit tetap terhidrasi dan halus sehingga alas bedak mudah diratakan dan tidak menggumpal."
+            },
+            {
+                id: 31,
+                question: "Alat berbentuk bulat atau tetesan air berbahan lembut yang digunakan untuk meratakan alas bedak (foundation) di wajah adalah ...",
+                options: [
+                    "Penjepit bulu mata",
+                    "Pensil alis",
+                    "Pinset alis",
+                    "Spons rias (beauty sponge)"
+                ],
+                answer: 3,
+                explanation: "Spons rias digunakan dengan cara ditepuk-tepuk lembut untuk meratakan alas bedak agar terlihat halus di kulit wajah."
+            },
+            {
+                id: 32,
+                question: "Jenis kosmetik yang digunakan untuk memberi warna segar dan memperindah tampilan bibir dalam tata rias adalah ...",
+                options: [
+                    "Lipstik",
+                    "Maskara",
+                    "Bedak tabur",
+                    "Pensil alis"
+                ],
+                answer: 0,
+                explanation: "Lipstik berfungsi memberi warna pada bibir sehingga riasan wajah tampak lebih segar dan serasi."
+            },
+            {
+                id: 33,
+                question: "Agar wajah terlihat lebih segar dan cerah merona, bagian tulang pipi dapat diberi sentuhan tipis kosmetik yang disebut ...",
+                options: [
+                    "Eyeshadow",
+                    "Eyeliner",
+                    "Blush on (perona pipi)",
+                    "Pembersih wajah"
+                ],
+                answer: 2,
+                explanation: "Blush on atau perona pipi diaplikasikan tipis pada bagian pipi untuk memberi kesan segar dan merona alami."
+            },
+            {
+                id: 34,
+                question: "Kuas rias (brush) dan spons bedak yang telah dipakai harus rutin dicuci dengan sabun lembut dan dikeringkan agar ...",
+                options: [
+                    "Bulu kuas cepat rontok",
+                    "Tidak menjadi sarang bakteri penyebab jerawat atau iritasi kulit",
+                    "Warnanya luntur ke meja",
+                    "Ukurannya menjadi besar"
+                ],
+                answer: 1,
+                explanation: "Menjaga kebersihan kuas dan spons rias mencegah penumpukan sisa kosmetik dan bakteri yang bisa mengiritasi kulit wajah."
+            },
+            {
+                id: 35,
+                question: "Setelah selesai beraktivitas atau menghadiri acara, riasan di wajah harus segera dibersihkan menggunakan pembersih wajah agar ...",
+                options: [
+                    "Wajah tetap penuh warna saat tidur",
+                    "Kosmetik tidak perlu dicuci",
+                    "Kulit wajah menjadi iritasi",
+                    "Pori-pori kulit tetap bersih dan kulit wajah tetap sehat"
+                ],
+                answer: 3,
+                explanation: "Membersihkan riasan setelah acara selesai mencegah penyumbatan pori-pori sehingga kesehatan kulit wajah tetap terjaga."
+            }
+        ];
+
         // STEP 1: LOGIN PROCESS
         function processLogin() {
             const nameInput = document.getElementById('student-name').value.trim();
@@ -2909,6 +3361,7 @@
             if (subjectKey === 'ips') return 'IPS Terpadu';
             if (subjectKey === 'inggris') return 'Bahasa Inggris';
             if (subjectKey === 'pancasila') return 'Pendidikan Pancasila';
+            if (subjectKey === 'vokasi') return 'Keterampilan Vokasi';
             return 'Ujian ASTS';
         }
 
@@ -3067,6 +3520,7 @@
             if (key === 'ips') return quizDataIPS;
             if (key === 'inggris') return quizDataInggris;
             if (key === 'pancasila') return quizDataPancasila;
+            if (key === 'vokasi') return quizDataVokasi;
             return quizDataIndo;
         }
 
@@ -3104,9 +3558,11 @@
                 // Render Gambar jika ada (Khusus Soal IPA/Visual)
                 let imageHtml = '';
                 if (q.image) {
+                    const isLocalVisual = q.image.startsWith('gambar/');
+                    const imgFitClass = isLocalVisual ? 'object-contain bg-white p-2' : 'object-cover';
                     imageHtml = `
-                        <div class="mb-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 max-h-64 sm:max-h-80 flex items-center justify-center">
-                            <img src="${q.image}" alt="Gambar Soal No ${index+1}" class="w-full h-auto object-cover max-h-64 sm:max-h-80 hover:scale-105 transition duration-300" loading="lazy" onError="this.onerror=null;this.src='https://placehold.co/600x350?text=Gambar+Soal+Visual';">
+                        <div class="mb-4 overflow-hidden rounded-2xl border border-slate-200 ${isLocalVisual ? 'bg-white' : 'bg-slate-50'} max-h-64 sm:max-h-80 flex items-center justify-center">
+                            <img src="${q.image}" alt="Gambar Soal No ${index+1}" class="w-full h-auto ${imgFitClass} max-h-64 sm:max-h-80 hover:scale-105 transition duration-300" loading="lazy" onError="this.onerror=null;this.src='https://placehold.co/600x350?text=Gambar+Soal+Visual';">
                         </div>
                     `;
                 }
@@ -3178,6 +3634,7 @@
             else if (currentSubject === 'ips') mapelTitle = 'IPS Terpadu';
             else if (currentSubject === 'inggris') mapelTitle = 'Bahasa Inggris';
             else if (currentSubject === 'pancasila') mapelTitle = 'Pendidikan Pancasila';
+            else if (currentSubject === 'vokasi') mapelTitle = 'Keterampilan Vokasi';
 
             // Display Results
             document.getElementById('quiz-form').classList.add('hidden');
@@ -3239,7 +3696,8 @@
 
                 let reviewImage = '';
                 if(q.image) {
-                    reviewImage = `<img src="${q.image}" class="w-32 h-24 object-cover rounded-xl mb-3 border border-slate-200">`;
+                    const reviewFit = q.image.startsWith('gambar/') ? 'object-contain bg-white p-1' : 'object-cover';
+                    reviewImage = `<img src="${q.image}" class="w-32 h-24 ${reviewFit} rounded-xl mb-3 border border-slate-200">`;
                 }
 
                 item.innerHTML = `
