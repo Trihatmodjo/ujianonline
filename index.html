@@ -155,6 +155,9 @@
                             <option value="Kelas 7">Kelas 7 SMPLB</option>
                             <option value="Kelas 8">Kelas 8 SMPLB</option>
                             <option value="Kelas 9" selected>Kelas 9 SMPLB</option>
+                            <option value="Kelas 10">Kelas 10 SMALB</option>
+                            <option value="Kelas 11">Kelas 11 SMALB</option>
+                            <option value="Kelas 12">Kelas 12 SMALB</option>
                         </select>
                         <i class="fa-solid fa-school absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                         <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
@@ -573,7 +576,7 @@
                     </h3>
                     <p class="text-xs text-slate-600 mb-4">Klik salah satu tombol di bawah untuk langsung mengarahkan dan mengirimkan hasil ujian ke WhatsApp Guru:</p>
                     
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-2">
                         <!-- Guru 1: Pak Tri -->
                         <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-sm flex flex-col justify-between items-center text-center">
                             <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-lg mb-2">
@@ -597,6 +600,19 @@
                             
                             <button type="button" onclick="sendToWhatsApp('Bu Sekar', '085642155794')" class="w-full py-2.5 bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
                                 <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> Kirim Hasil ke Bu Sekar
+                            </button>
+                        </div>
+
+                        <!-- Guru 3: Bu Tetyningrum -->
+                        <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-sm flex flex-col justify-between items-center text-center">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-lg mb-2">
+                                <i class="fa-solid fa-user-nurse"></i>
+                            </div>
+                            <h4 class="font-extrabold text-slate-800 text-sm">Bu Tetyningrum</h4>
+                            <p class="text-[11px] text-slate-500 mb-3">Guru Pengampu ASTS</p>
+                            
+                            <button type="button" onclick="sendToWhatsApp('Bu Tetyningrum', '085850236508')" class="w-full py-2.5 bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i> Kirim Hasil ke Bu Tetyningrum
                             </button>
                         </div>
                     </div>
