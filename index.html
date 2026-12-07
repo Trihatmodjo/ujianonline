@@ -396,6 +396,24 @@
                         </div>
                     </button>
 
+                    <!-- Opsi 13: Mulok Tata Krama & Unggah-Ungguh Jawa Tengah -->
+                    <button onclick="selectSubject('mulok')" class="group p-5 bg-gradient-to-br from-amber-50 to-yellow-50 hover:from-amber-100 hover:to-yellow-100 border-2 border-amber-300 rounded-2xl transition text-left flex flex-col justify-between shadow-sm hover:shadow-md">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg shadow-md group-hover:scale-105 transition transform">
+                                    <i class="fa-solid fa-hands-praying"></i>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">Mulok</span>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-800 group-hover:text-amber-900">Mulok (Tata Krama Jawa Tengah)</h3>
+                            <p class="text-[11px] text-slate-500 mt-1">Unggah-Ungguh, Sopan Santun, &amp; Soal Cerita (30 Soal | Bergambar)</p>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between font-bold text-xs text-amber-800">
+                            <span class="inline-flex items-center gap-1 bg-white/80 px-2 py-0.5 rounded-lg border border-amber-200 text-[11px] text-slate-600"><i class="fa-solid fa-lock text-amber-500"></i> Butuh Token</span>
+                            <span>Mulai Ujian <i class="fa-solid fa-arrow-right transition transform group-hover:translate-x-1"></i></span>
+                        </div>
+                    </button>
+
                     <!-- Mapel Tambahan Buatan Guru (Di-render via JS) -->
                     <div id="custom-subjects-container" class="contents"></div>
                 </div>
@@ -1755,6 +1773,7 @@
             },
             {
                 id: 7,
+                image: "gambar/seni_kuas_palet.svg",
                 question: "Alat yang digunakan menggambar lukisan dengan cat air adalah ...",
                 options: ["Cangkul", "Kuas dan Palet", "Palu", "Gunting"],
                 answer: 1,
@@ -1853,6 +1872,7 @@
             },
             {
                 id: 21,
+                image: "gambar/seni_canting_batik.svg",
                 question: "Kain bergambar yang dibuat khusus dengan menuliskan malam (lilin) menggunakan canting dinamakan ...",
                 options: ["Kain Batik", "Kain Wol", "Kain Handuk", "Kain Plastik"],
                 answer: 0,
@@ -4893,6 +4913,225 @@
             }
         ];
 
+        // DATA SOAL MULOK TATA KRAMA & UNGGAH-UNGGUH JAWA TENGAH (30 SOAL - RAMAH TUNARUNGU)
+        const quizDataMulok = [
+            {
+                id: 1,
+                image: "gambar/mulok_salam_salim.svg",
+                question: "Perhatikan gambar di atas! Sebelum berangkat ke sekolah, sikap sopan yang dilakukan anak kepada orang tua adalah ...",
+                options: ["Pergi tanpa pamit", "Salim (mencium tangan) dan berpamitan", "Berlari keluar rumah", "Diam saja"],
+                answer: 1,
+                explanation: "Salim atau mencium tangan orang tua adalah bentuk tata krama dan hormat sebelum berangkat sekolah."
+            },
+            {
+                id: 2,
+                question: "Dalam budaya Jawa Tengah, sikap sopan santun dalam bertingkah laku dan berbahasa disebut ...",
+                options: ["Unggah-ungguh", "Gotong royong", "Kerja bakti", "Olahraga"],
+                answer: 0,
+                explanation: "Unggah-ungguh adalah tata krama atau aturan kesopanan dalam budaya Jawa."
+            },
+            {
+                id: 3,
+                image: "gambar/mulok_lewat_permisi.svg",
+                question: "Perhatikan gambar di atas! Saat berjalan melewati orang tua yang sedang duduk, sikap yang benar adalah ...",
+                options: ["Berjalan tegak sambil melompat", "Membungkuk sedikit dan mengucap/isyarat 'Nderek langkung' (permisi)", "Berlari kencang", "Menoleh ke belakang saja"],
+                answer: 1,
+                explanation: "Saat lewat di depan orang tua, kita membungkukkan badan sedikit dan mengucap atau memberi isyarat permisi (nderek langkung)."
+            },
+            {
+                id: 4,
+                image: "gambar/mulok_terima_kasih.svg",
+                question: "Perhatikan gambar di atas! Saat menerima buku atau hadiah dari guru, sebaiknya kita menerima dengan ...",
+                options: ["Satu tangan kiri", "Dua tangan sambil tersenyum", "Melempar buku", "Menolak dengan kasar"],
+                answer: 1,
+                explanation: "Menerima barang dengan dua tangan dan wajah ramah menunjukkan rasa hormat dan terima kasih."
+            },
+            {
+                id: 5,
+                question: "Kata dalam bahasa Jawa yang berarti 'terima kasih' dengan sopan adalah ...",
+                options: ["Matur nuwun", "Nyuwun pangapunten", "Nderek langkung", "Sugeng enjang"],
+                answer: 0,
+                explanation: "Matur nuwun adalah ungkapan terima kasih yang sopan dalam bahasa Jawa."
+            },
+            {
+                id: 6,
+                image: "gambar/mulok_ketuk_pintu.svg",
+                question: "Perhatikan gambar di atas! Sebelum masuk ke ruang kelas atau rumah orang lain, kita harus ...",
+                options: ["Langsung membuka pintu lebar-lebar", "Mengetuk pintu terlebih dahulu dengan sopan", "Mendorong pintu dengan kaki", "Mengintip dari jendela"],
+                answer: 1,
+                explanation: "Mengetuk pintu sebelum masuk adalah tata krama untuk meminta izin kepada orang di dalam."
+            },
+            {
+                id: 7,
+                question: "Jika kita melakukan kesalahan kepada teman atau guru, sikap yang baik adalah segera ...",
+                options: ["Menyalahkan teman", "Meminta maaf (nyuwun pangapunten)", "Pergi meninggalkan kelas", "Tertawa"],
+                answer: 1,
+                explanation: "Meminta maaf (nyuwun pangapunten) menunjukkan tanggung jawab dan tata krama yang baik."
+            },
+            {
+                id: 8,
+                question: "Soal Cerita:\nSiti datang ke sekolah pukul 07.00 pagi. Di depan gerbang sekolah, Siti bertemu Ibu Guru. Siti tersenyum, membungkuk sedikit, dan salim.\nSikap Siti tersebut menunjukkan anak yang ...",
+                options: ["Sombong", "Sopan dan punya unggah-ungguh", "Malas belajar", "Takut"],
+                answer: 1,
+                explanation: "Menyapa guru dengan senyum dan salim menunjukkan sikap sopan dan berunggah-ungguh."
+            },
+            {
+                id: 9,
+                question: "Dalam bahasa Jawa krama, ucapan selamat pagi adalah ...",
+                options: ["Sugeng enjang", "Sugeng siang", "Sugeng sonten", "Sugeng dalu"],
+                answer: 0,
+                explanation: "Sugeng enjang berarti selamat pagi dalam bahasa Jawa."
+            },
+            {
+                id: 10,
+                image: "gambar/mulok_makan_sopan.svg",
+                question: "Perhatikan gambar di atas! Tata krama yang baik saat makan bersama keluarga di meja makan adalah ...",
+                options: ["Duduk rapi, berdoa, dan makan dengan tenang", "Berjalan keliling sambil makan", "Berbicara dengan mulut penuh makanan", "Berebut makanan"],
+                answer: 0,
+                explanation: "Saat makan kita harus duduk rapi, berdoa sebelum makan, dan makan dengan tenang."
+            },
+            {
+                id: 11,
+                question: "Saat berkomunikasi dengan teman atau guru tunarungu, agar pesan mudah dipahami dan sopan, kita harus ...",
+                options: ["Menghadap lawan bicara dengan wajah jelas dan tidak membelakangi", "Berbicara sambil menutup mulut", "Membelakangi teman", "Menunduk terus tanpa menatap"],
+                answer: 0,
+                explanation: "Menghadap lawan bicara dengan ekspresi wajah yang jelas adalah etika komunikasi yang baik dan ramah tunarungu."
+            },
+            {
+                id: 12,
+                question: "Jika ingin meminta tolong kepada teman untuk mengambilkan penghapus, kata sopan yang digunakan adalah ...",
+                options: ["Ambilkan itu cepat!", "Tolong ambilkan penghapusnya, ya", "Aku mau itu sekarang", "Jangan ganggu aku"],
+                answer: 1,
+                explanation: "Menggunakan kata 'tolong' membuat permintaan terdengar sopan dan menghargai orang lain."
+            },
+            {
+                id: 13,
+                question: "Soal Cerita:\nBudi ingin meminjam pensil milik Andi karena pensil Budi patah. Budi menepuk bahu Andi dengan lembut, lalu memberi isyarat meminjam pensil.\nSikap Budi menepuk bahu dengan lembut adalah contoh ...",
+                options: ["Mengganggu teman", "Tata krama memanggil teman tunarungu dengan sopan", "Marah kepada teman", "Memaksa teman"],
+                answer: 1,
+                explanation: "Menepuk bahu dengan lembut adalah cara yang sopan untuk menarik perhatian teman tunarungu."
+            },
+            {
+                id: 14,
+                question: "Saat menggunakan bahasa Jawa kepada orang tua atau guru, sebaiknya kita menggunakan ragam bahasa ...",
+                options: ["Krama (halus)", "Kasar", "Teriak-teriak", "Bahasa gaul"],
+                answer: 0,
+                explanation: "Bahasa Jawa Krama digunakan untuk menghormati orang yang lebih tua atau guru."
+            },
+            {
+                id: 15,
+                question: "Kata dalam bahasa Jawa yang artinya 'permisi' saat hendak lewat di depan orang lain adalah ...",
+                options: ["Nderek langkung", "Matur nuwun", "Sugeng rawuh", "Mangga"],
+                answer: 0,
+                explanation: "Nderek langkung berarti permisi atau numpang lewat dalam bahasa Jawa."
+            },
+            {
+                id: 16,
+                question: "Saat guru sedang menjelaskan pelajaran di depan kelas, sikap murid yang baik adalah ...",
+                options: ["Bermain sendiri di bangku", "Memperhatikan guru dengan tenang", "Tidur di meja", "Mengganggu teman sebangku"],
+                answer: 1,
+                explanation: "Memperhatikan guru saat mengajar adalah bentuk rasa hormat kepada guru."
+            },
+            {
+                id: 17,
+                question: "Soal Cerita:\nDi ruang tamu rumah Nenek, ada tamu yang baru datang. Rina segera membawakan air minum dan meletakkannya di meja dengan pelan sambil tersenyum.\nPerilaku Rina disebut ...",
+                options: ["Sopan santun menghormati tamu", "Tidak peduli", "Terburu-buru", "Malu-malu"],
+                answer: 0,
+                explanation: "Menyambut dan melayani tamu dengan ramah serta pelan adalah wujud tata krama Jawa."
+            },
+            {
+                id: 18,
+                question: "Apabila kita melihat sampah berserakan di lantai kelas, sikap yang sesuai tata krama sekolah adalah ...",
+                options: ["Membiarkannya saja", "Mengambil dan membuangnya ke tempat sampah", "Menendang sampah ke kolong meja", "Menyuruh teman lain terus"],
+                answer: 1,
+                explanation: "Menjaga kebersihan lingkungan sekolah adalah bagian dari sikap tanggung jawab dan tata krama."
+            },
+            {
+                id: 19,
+                question: "Ketika bertamu ke rumah teman, posisi duduk yang sopan di ruang tamu adalah ...",
+                options: ["Mengangkat kaki ke atas meja", "Duduk tegak dan rapi di kursi", "Berbaring di sofa", "Duduk di atas meja"],
+                answer: 1,
+                explanation: "Duduk tegak dan rapi di kursi menunjukkan kesopanan saat bertamu."
+            },
+            {
+                id: 20,
+                question: "Ungkapan bahasa Jawa 'Sugeng rawuh' artinya adalah ...",
+                options: ["Selamat datang", "Selamat jalan", "Selamat tidur", "Selamat makan"],
+                answer: 0,
+                explanation: "Sugeng rawuh berarti selamat datang."
+            },
+            {
+                id: 21,
+                question: "Soal Cerita:\nSaat jam istirahat, Dika tidak sengaja menyenggol botol minum milik Lani hingga jatuh. Dika segera mengambil botol itu, mengembalikannya, dan meminta maaf.\nTindakan Dika mencerminkan sikap ...",
+                options: ["Egois", "Bertanggung jawab dan sopan", "Penakut", "Pemalas"],
+                answer: 1,
+                explanation: "Mengakui kesalahan, membantu mengambilkan barang, dan meminta maaf adalah sikap terpuji."
+            },
+            {
+                id: 22,
+                question: "Saat mengambil makanan di meja makan bersama orang tua, sebaiknya kita mendahulukan ...",
+                options: ["Diri sendiri dulu", "Orang tua atau yang lebih tua", "Teman sebaya saja", "Adik yang paling kecil"],
+                answer: 1,
+                explanation: "Dalam unggah-ungguh Jawa, mendahulukan orang yang lebih tua adalah bentuk penghormatan."
+            },
+            {
+                id: 23,
+                question: "Pakaian yang rapi dan bersih saat pergi ke sekolah menunjukkan sikap ...",
+                options: ["Menghargai diri sendiri dan aturan sekolah", "Ingin pamer", "Takut dimarahi", "Tidak suka bermain"],
+                answer: 0,
+                explanation: "Berpakaian rapi dan bersih adalah bagian dari tata krama di sekolah."
+            },
+            {
+                id: 24,
+                question: "Jika kita ingin keluar kelas untuk pergi ke kamar mandi saat pelajaran berlangsung, kita harus ...",
+                options: ["Langsung lari keluar", "Mengangkat tangan dan meminta izin kepada guru", "Melompat lewat jendela", "Mengajak semua teman keluar"],
+                answer: 1,
+                explanation: "Meminta izin kepada guru sebelum keluar kelas adalah aturan tata krama di sekolah."
+            },
+            {
+                id: 25,
+                question: "Soal Cerita:\nPada hari Minggu, warga kampung bekerja bakti membersihkan selokan. Andi ikut membantu menyapu halaman dengan gembira.\nSikap Andi menunjukkan nilai budaya Jawa yaitu ...",
+                options: ["Gotong royong dan rukun", "Individualis", "Sombong", "Malas"],
+                answer: 0,
+                explanation: "Kerja bakti bersama tetangga mencerminkan sikap rukun dan gotong royong."
+            },
+            {
+                id: 26,
+                question: "Saat menunjuk arah atau benda kepada orang yang lebih tua, cara yang paling sopan dalam budaya Jawa adalah menggunakan ...",
+                options: ["Jari telunjuk sambil melotot", "Ibu jari (jempol) tangan kanan dengan lembut", "Kaki", "Siku"],
+                answer: 1,
+                explanation: "Dalam tata krama Jawa, menunjuk dengan ibu jari (jempol) tangan kanan dianggap lebih sopan daripada jari telunjuk."
+            },
+            {
+                id: 27,
+                question: "Jika teman sedang bercerita menggunakan bahasa isyarat, sikap kita yang baik adalah ...",
+                options: ["Memotong pembicaraannya", "Melihat dan memperhatikan sampai selesai", "Pergi meninggalkan teman", "Menertawakan teman"],
+                answer: 1,
+                explanation: "Memperhatikan lawan bicara sampai selesai adalah bentuk penghargaan dalam berkomunikasi."
+            },
+            {
+                id: 28,
+                question: "Soal Cerita:\nIbu Guru memberi tugas kelompok. Anggota kelompok ada yang berbeda suku dan ada yang berbeda kemampuan. Semua bekerja sama dengan rukun.\nSikap tersebut sesuai dengan tata krama ...",
+                options: ["Saling menghormati dan toleransi", "Memilih-milih teman", "Mementingkan diri sendiri", "Bertengkar"],
+                answer: 0,
+                explanation: "Saling menghormati perbedaan dan bekerja sama dengan rukun adalah inti dari tata krama hidup bermasyarakat."
+            },
+            {
+                id: 29,
+                question: "Saat pulang dari sekolah dan masuk ke dalam rumah, hal pertama yang baik dilakukan adalah ...",
+                options: ["Melempar tas ke lantai", "Memberi salam dan salim kepada orang tua di rumah", "Langsung tidur dengan sepatu", "Membuka kulkas tanpa izin"],
+                answer: 1,
+                explanation: "Memberi salam dan salim saat pulang sekolah menunjukkan rasa hormat kepada orang tua."
+            },
+            {
+                id: 30,
+                question: "Mengapa kita harus membiasakan tata krama dan unggah-ungguh setiap hari?",
+                options: ["Supaya mendapat uang jajan banyak", "Agar hidup rukun, saling menghormati, dan disayangi banyak orang", "Supaya ditakuti teman", "Agar tidak perlu belajar"],
+                answer: 1,
+                explanation: "Tata krama membuat hubungan dengan keluarga, guru, dan teman menjadi rukun dan harmonis."
+            }
+        ];
+
         // STEP 1: LOGIN PROCESS
         function processLogin() {
             const nameInput = document.getElementById('student-name').value.trim();
@@ -4938,6 +5177,7 @@
             if (subjectKey === 'indo_pengayaan') return 'Bahasa Indonesia (Pengayaan)';
             if (subjectKey === 'matematika_pengayaan') return 'Matematika (Pengayaan)';
             if (subjectKey === 'ips_pengayaan') return 'IPS Terpadu (Pengayaan)';
+            if (subjectKey === 'mulok') return 'Mulok (Tata Krama Jawa Tengah)';
             return 'Ujian ASTS';
         }
 
@@ -5114,7 +5354,8 @@
             { key: 'vokasi', title: 'Keterampilan Vokasi' },
             { key: 'indo_pengayaan', title: 'Bahasa Indonesia (Pengayaan)' },
             { key: 'matematika_pengayaan', title: 'Matematika (Pengayaan)' },
-            { key: 'ips_pengayaan', title: 'IPS Terpadu (Pengayaan)' }
+            { key: 'ips_pengayaan', title: 'IPS Terpadu (Pengayaan)' },
+            { key: 'mulok', title: 'Mulok (Tata Krama Jawa Tengah)' }
         ];
 
         function getBaseSubjectData(key = currentSubject) {
@@ -5130,6 +5371,7 @@
             if (key === 'indo_pengayaan') return quizDataIndoPengayaan;
             if (key === 'matematika_pengayaan') return quizDataMatematikaPengayaan;
             if (key === 'ips_pengayaan') return quizDataIPSPengayaan;
+            if (key === 'mulok') return quizDataMulok;
             return quizDataIndo;
         }
 
