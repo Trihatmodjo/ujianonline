@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
+  <rect width="600" height="320" rx="20" fill="#ecfeff" stroke="#67e8f9" stroke-width="3"/>
+  <!-- Table -->
+  <rect x="60" y="245" width="480" height="36" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+  <!-- Bottle of mineral water -->
+  <rect x="185" y="110" width="84" height="135" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5"/>
+  <rect x="211" y="72" width="32" height="38" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5"/>
+  <rect x="208" y="58" width="38" height="18" rx="4" fill="#0284c7"/>
+  <!-- Water inside bottle -->
+  <rect x="190" y="145" width="74" height="95" rx="12" fill="#7dd3fc" opacity="0.75"/>
+  <rect x="187" y="160" width="80" height="38" fill="#0ea5e9" opacity="0.35"/>
+  <!-- Glass of water -->
+  <polygon points="335,135 425,135 412,245 348,245" fill="#ffffff" stroke="#0284c7" stroke-width="3.5"/>
+  <polygon points="341,165 419,165 409,240 351,240" fill="#38bdf8" opacity="0.75"/>
+  <path d="M342 165 Q380 156 418 165" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+</svg>

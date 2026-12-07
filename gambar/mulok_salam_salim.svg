@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <rect width="400" height="240" rx="16" fill="#fef3c7"/>
+  <rect x="20" y="20" width="360" height="200" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <!-- Orang tua / Guru -->
+  <circle cx="250" cy="80" r="24" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+  <path d="M226 76 Q250 52 274 76" fill="#451a03"/>
+  <circle cx="242" cy="80" r="2.5" fill="#451a03"/>
+  <circle cx="258" cy="80" r="2.5" fill="#451a03"/>
+  <path d="M244 90 Q250 95 256 90" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round"/>
+  <path d="M220 110 Q250 105 280 110 L285 185 L215 185 Z" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+  <!-- Tangan orang tua -->
+  <path d="M220 130 Q195 135 180 125" fill="none" stroke="#fde68a" stroke-width="10" stroke-linecap="round"/>
+  <!-- Anak membungkuk salim -->
+  <circle cx="140" cy="105" r="21" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+  <path d="M120 100 Q140 78 160 100" fill="#1e293b"/>
+  <circle cx="147" cy="105" r="2.2" fill="#1e293b"/>
+  <path d="M125 130 Q150 125 165 140 L155 185 L115 185 Z" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+  <!-- Tangan anak memegang tangan orang tua -->
+  <path d="M158 138 Q170 132 180 125" fill="none" stroke="#fde68a" stroke-width="9" stroke-linecap="round"/>
+  <text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#92400e">Salim / Mencium Tangan Orang Tua &amp; Guru</text>
+</svg>

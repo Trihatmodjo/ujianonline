@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250">
+  <rect width="640" height="250" rx="20" fill="#ecfeff" stroke="#0891b2" stroke-width="3"/>
+  <text x="320" y="36" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#0e7490" text-anchor="middle">URUTAN MENCUCI TANGAN YANG BENAR</text>
+
+  <rect x="20" y="68" width="136" height="150" rx="14" fill="#ffffff" stroke="#67e8f9" stroke-width="3"/>
+  <circle cx="88" cy="100" r="18" fill="#0891b2"/>
+  <text x="88" y="106" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="88" y="144" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">Basahi tangan</text>
+  <text x="88" y="164" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">dengan air</text>
+  <text x="88" y="182" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">mengalir</text>
+
+  <rect x="174" y="68" width="136" height="150" rx="14" fill="#ffffff" stroke="#67e8f9" stroke-width="3"/>
+  <circle cx="242" cy="100" r="18" fill="#0891b2"/>
+  <text x="242" y="106" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="242" y="144" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">Gosok dengan</text>
+  <text x="242" y="164" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">sabun selama</text>
+  <text x="242" y="182" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">20 detik</text>
+
+  <rect x="328" y="68" width="136" height="150" rx="14" fill="#ffffff" stroke="#67e8f9" stroke-width="3"/>
+  <circle cx="396" cy="100" r="18" fill="#0891b2"/>
+  <text x="396" y="106" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="396" y="144" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">Bilas tangan</text>
+  <text x="396" y="164" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">hingga busa</text>
+  <text x="396" y="182" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">hilang bersih</text>
+
+  <rect x="482" y="68" width="136" height="150" rx="14" fill="#ffffff" stroke="#67e8f9" stroke-width="3"/>
+  <circle cx="550" cy="100" r="18" fill="#0891b2"/>
+  <text x="550" y="106" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="550" y="144" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">Keringkan</text>
+  <text x="550" y="164" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">dengan handuk</text>
+  <text x="550" y="182" font-family="Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">atau tisu</text>
+</svg>
